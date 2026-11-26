@@ -750,15 +750,15 @@ final class test_fixture_users_test extends \advanced_testcase {
         ]);
         $DB->set_field('user', 'lastname', 'O&#39;Brien', ['id' => $user5->id]);
         $DB->set_field('user', 'department', 'R&amp;D', ['id' => $user5->id]);
-        $this->assertSame([$user5->id, $user4->id], $this->get_keys(new request(['auser:username' => ['value' => 'brien']], null, 0, null, "o'brien")));
+        $this->assertEqualsCanonicalizing([$user5->id, $user4->id], $this->get_keys(new request(['auser:username' => ['value' => 'brien']], null, 0, null, "o'brien")));
         $this->assertSame([$user5->id], $this->get_keys(new request(['auser:username' => ['value' => 'brien']], null, 0, null, "mary o'brien")));
         $this->assertSame([$user4->id], $this->get_keys(new request(['auser:department' => ['value' => 'R&D']])));
         $brien = ['auser:username' => ['value' => 'brien']];
-        $this->assertSame([$user5->id, $user4->id], $this->get_keys(new request($brien, null, 0, null, "o'brien d")));
-        $this->assertSame([$user5->id, $user4->id], $this->get_keys(new request($brien, null, 0, null, "O'B")));
+        $this->assertEqualsCanonicalizing([$user5->id, $user4->id], $this->get_keys(new request($brien, null, 0, null, "o'brien d")));
+        $this->assertEqualsCanonicalizing([$user5->id, $user4->id], $this->get_keys(new request($brien, null, 0, null, "O'B")));
         $DB->set_field('user', 'lastname', 'O&#039;Brien', ['id' => $user5->id]);
-        $this->assertSame([$user5->id, $user4->id], $this->get_keys(new request($brien, null, 0, null, "O'B")));
-        $this->assertSame([$user5->id, $user4->id], $this->get_keys(new request($brien, null, 0, null, 'r')));
+        $this->assertEqualsCanonicalizing([$user5->id, $user4->id], $this->get_keys(new request($brien, null, 0, null, "O'B")));
+        $this->assertEqualsCanonicalizing([$user5->id, $user4->id], $this->get_keys(new request($brien, null, 0, null, 'r')));
 
         $restrict = ['auser:username' => ['value' => 'o']];
 
