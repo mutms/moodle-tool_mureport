@@ -210,6 +210,10 @@
     color: var(--tool-mureport-text-muted);
 }
 
+.tool_mureport-table > tbody > tr.tool_mureport-row-muted > td {
+    color: var(--tool-mureport-text-muted);
+}
+
 .tool_mureport-pages .tool_mureport-page {
     --bs-btn-font-size: 0.875rem;
     --bs-btn-padding-x: 0.375rem;

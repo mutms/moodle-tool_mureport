@@ -166,6 +166,8 @@ export interface Row {
     actions: Record<string, RowAction[]>;
     /** Selection info while a bulk action is active. */
     bulk: {id: string | null; selectable: boolean} | null;
+    /** Muted row, for example an archived record. */
+    muted: boolean;
 }
 
 /** Answer of the rows route. */

@@ -226,7 +226,7 @@ const Table = ({columns, rows, sorting, strings, onSort, onAction, bulk = null}:
                             {strings.noresults}</td></tr>
                     )}
                     {rows.map((row) => (
-                        <tr key={row.key} data-key={row.key}>
+                        <tr key={row.key} data-key={row.key} className={row.muted ? 'tool_mureport-row-muted' : undefined}>
                             {bulk && (
                                 <td className="tool_mureport-select">
                                     {selectable(row) !== null && (

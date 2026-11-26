@@ -77,6 +77,7 @@ final class test_fixture_users extends system_report {
             new sql("auser.deleted = 0 AND auser.id <> :guestid", ['guestid' => $CFG->siteguest]),
             ['auser']
         );
+        $this->set_row_muted('auser.suspended = 1', ['auser']);
 
         $this->set_default_columns([
             'auser:fullname',

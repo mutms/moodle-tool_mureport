@@ -143,6 +143,9 @@ tool_muprog\mureport\
   cardinality. Row keys (`[0-9a-z_-]`, main entity key by default, `set_rowid()` when a join adds rows) must be unique,
   that is the developer's responsibility; `rowid` is a reserved column name. Names of columns, filters, aliases and
   constraints are `[a-z][a-z0-9]*`, at most 50 characters (`base::MAX_NAME_LENGTH`).
+- Muted rows (archived, draft, rejected or revoked records shown in grey): `set_row_muted($condition, $aliases)` in
+  `define()`, an SQL condition selected for every row whatever columns are present, never a PHP callback over row
+  fields; exports ignore it, the state must also be visible in a column. No other row styling.
 - Restrictions (`add_restriction()`, invisible scope and security, in `apply_constraints()` when they use
   constraints) and constraints (`make_instance()` parameters, what the viewer looks at) fail closed and are
   re-applied by every route; filters only narrow. Row keys and filter values from clients are locators only.

@@ -40,6 +40,8 @@ class row {
     private ?bulk_action $bulkaction = null;
     /** @var stdClass|null fields of active bulk action */
     private ?stdClass $bulkfields = null;
+    /** @var bool row is muted */
+    private bool $muted = false;
 
     /**
      * Constructor.
@@ -59,6 +61,24 @@ class row {
         /** @var array entity keys */
         private readonly array $entitykeys = [],
     ) {
+    }
+
+    /**
+     * Set muted flag from the report condition, called by the query only.
+     *
+     * @param bool $muted
+     */
+    final public function set_muted(bool $muted): void {
+        $this->muted = $muted;
+    }
+
+    /**
+     * Is the row muted, for example an archived record?
+     *
+     * @return bool
+     */
+    final public function is_muted(): bool {
+        return $this->muted;
     }
 
     /**

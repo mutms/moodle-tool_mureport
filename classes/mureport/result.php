@@ -98,6 +98,7 @@ final class result {
                 'cells' => $cells,
                 'actions' => $rowactions,
                 'bulk' => $row->export_bulk(),
+                'muted' => $row->is_muted(),
             ];
         }
         return $result;

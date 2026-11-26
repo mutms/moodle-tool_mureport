@@ -95,6 +95,8 @@ abstract class base {
     private array $capabilityrestrictions = [];
     /** @var array|null row id, ['sql' => sql, 'aliases' => string[]] */
     private ?array $rowid = null;
+    /** @var array|null muted rows condition, ['sql' => sql, 'aliases' => string[]] */
+    private ?array $rowmuted = null;
     /** @var array default sorting, list of ['column' => id, 'sort' => ?name, 'direction' => 'asc'|'desc'] */
     private array $defaultsorting = [];
     /** @var filter[] multi-search filters, id => filter */
@@ -1059,6 +1061,34 @@ abstract class base {
             'sql' => is_string($expression) ? new sql($expression) : $expression,
             'aliases' => array_values($aliases),
         ];
+    }
+
+    /**
+     * Set condition of muted rows, for example archived or draft records shown in grey.
+     *
+     * The condition is evaluated in SQL for every row, independent of present columns, exports ignore it.
+     *
+     * @param sql|string $condition
+     * @param string[] $aliases aliases of entities used in condition
+     */
+    final protected function set_row_muted(sql|string $condition, array $aliases): void {
+        foreach ($aliases as $alias) {
+            $this->get_entity($alias);
+        }
+        $this->rowmuted = [
+            'sql' => is_string($condition) ? new sql($condition) : $condition,
+            'aliases' => array_values($aliases),
+        ];
+    }
+
+    /**
+     * Returns condition of muted rows.
+     *
+     * @return array|null ['sql' => sql, 'aliases' => string[]], null means no muted rows
+     */
+    final public function get_row_muted(): ?array {
+        $this->ensure_resolved();
+        return $this->rowmuted;
     }
 
     /**

@@ -611,6 +611,26 @@ final class test_fixture_users_test extends \advanced_testcase {
         $this->assertSame([], $result->rows);
     }
 
+    public function test_muted_rows(): void {
+        $this->setAdminUser();
+
+        $user1 = $this->getDataGenerator()->create_user(['firstname' => 'Adam']);
+        $user2 = $this->getDataGenerator()->create_user(['firstname' => 'Bob', 'suspended' => 1]);
+
+        $report = test_fixture_users::make_instance();
+        $this->assertSame(['auser'], $report->get_row_muted()['aliases']);
+        $query = $report->get_query();
+        $rows = $query->get_rows(new request([]), [(string)$user1->id, (string)$user2->id])->export_rows();
+        $this->assertSame([false, true], array_column($rows, 'muted'));
+        $this->assertSame([(string)$user1->id, (string)$user2->id], array_column($rows, 'key'));
+
+        $request = new request(['auser:suspended' => ['value' => 1]]);
+        $rows = $query->get_page($request)->export_rows();
+        $this->assertSame([true], array_column($rows, 'muted'));
+
+        $this->assertNull(\tool_mureport\mureport\system_report\reports::make_instance()->get_row_muted());
+    }
+
     public function test_export(): void {
         $this->setAdminUser();
 

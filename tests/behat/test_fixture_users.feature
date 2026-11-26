@@ -127,10 +127,12 @@ Feature: Test users report
     When I click on "Remove filter" "button" in the "[data-filter='auser:suspended']" "css_element"
     Then I should see "1 rows"
     And I should see "Suspended" in the "Petr Novak" "table_row"
+    And I should see "Petr Novak" in the "tr.tool_mureport-row-muted" "css_element"
     When I click on "Actions" "button" in the "Petr Novak" "table_row"
     And I click on "Activate user account" "link" in the ".tool_mureport-menu" "css_element"
     And I click on "Activate user account" "button" in the "dialog[open]" "css_element"
     Then I should not see "Suspended" in the "Petr Novak" "table_row"
+    And "tr.tool_mureport-row-muted" "css_element" should not exist
 
   Scenario: Suspend users in bulk with selection kept across searches
     Given I log in as "admin"

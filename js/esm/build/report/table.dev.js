@@ -321,7 +321,7 @@ const Table = /* @__PURE__ */ __name(({ columns, rows, sorting, strings, onSort,
         lineNumber: 225,
         columnNumber: 25
       }),
-      rows.map((row) => /* @__PURE__ */ jsxDEV("tr", { "data-key": row.key, children: [
+      rows.map((row) => /* @__PURE__ */ jsxDEV("tr", { "data-key": row.key, className: row.muted ? "tool_mureport-row-muted" : void 0, children: [
         bulk && /* @__PURE__ */ jsxDEV("td", { className: "tool_mureport-select", children: selectable(row) !== null && /* @__PURE__ */ jsxDEV("label", { className: "m-0", children: [
           /* @__PURE__ */ jsxDEV(
             "input",

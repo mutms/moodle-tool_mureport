@@ -249,6 +249,7 @@ final class query {
                 $entitykeys[$alias] = $record->{"k_$alias"};
             }
             $row = $this->report->create_row($key, $columnfields, $entitykeys);
+            $row->set_muted(!empty($record->rowmuted));
             if ($bulkaction) {
                 $fields = new stdClass();
                 foreach ($bulkaction->get_fields() as $name => $unused) {
@@ -280,6 +281,11 @@ final class query {
         $rowid = $this->report->get_rowid();
         $parts->add_aliases($rowid['aliases']);
         $selects = [$rowid['sql']->wrap('', ' AS rowid')];
+        $rowmuted = $this->report->get_row_muted();
+        if ($rowmuted) {
+            $parts->add_aliases($rowmuted['aliases']);
+            $selects[] = $rowmuted['sql']->wrap('CASE WHEN (', ') THEN 1 ELSE 0 END AS rowmuted');
+        }
 
         $columns = array_values($this->report->get_columns());
         foreach ($columns as $i => $column) {
