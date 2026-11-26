@@ -647,7 +647,9 @@ final class test_fixture_users_test extends \advanced_testcase {
         $this->assertSame(['fullname', 'link', 'picturelink', 'picturelinkstatus'], array_keys($column->get_formatter_choices()));
         $this->assertSame('picturelinkstatus', $column->get_default_formatter_id());
         $lastaccess = $inspector->get_selector_columns('auser:lastaccess')['auser:lastaccess'];
-        $this->assertSame(['datetime', 'date'], array_keys($lastaccess->get_formatter_choices()));
+        $this->assertSame([], $lastaccess->get_formatter_choices());
+        $timecreated = $inspector->get_selector_columns('auser:timecreated')['auser:timecreated'];
+        $this->assertSame(['datetime', 'date'], array_keys($timecreated->get_formatter_choices()));
         $this->assertSame([], $inspector->get_selector_columns('auser:email')['auser:email']->get_formatter_choices());
 
         /** @var \tool_mureport_generator $generator */
@@ -661,6 +663,50 @@ final class test_fixture_users_test extends \advanced_testcase {
             ['selector' => 'auser:fullname', 'formatter' => 'actions'],
         ]), ['id' => $reportid]);
         $this->assertStringContainsString('badge', $cell());
+    }
+
+    public function test_format_options(): void {
+        $this->setAdminUser();
+        $created = make_timestamp(2025, 7, 9, 8, 30);
+        $user = $this->getDataGenerator()->create_user(['firstname' => 'Adam', 'timecreated' => $created]);
+        $cell = function () use ($user): string {
+            $report = test_fixture_users::make_instance();
+            $rows = $report->get_query()->get_rows(new request([]), [(string)$user->id])->export_rows();
+            return $rows[0]['cells']['auser:timecreated'];
+        };
+
+        $column = test_fixture_users::make_inspector()->get_selector_columns('auser:timecreated')['auser:timecreated'];
+        $options = $column->get_format_options();
+        $this->assertSame(
+            ['strftimedatetimeshort', 'strftimedatetime', 'strftimedaydatetime', 'strftimerecentfull'],
+            array_keys($options['format']['choices'])
+        );
+        $this->assertSame('strftimedatetimeshort', $options['format']['default']);
+        $sample = \tool_mureport\mureport\formatter\timestamp::get_sample_time();
+        $this->assertSame(userdate($sample, get_string('strftimedatetime', 'core_langconfig')), $options['format']['choices']['strftimedatetime']);
+        $this->assertStringContainsString('23', $options['format']['choices']['strftimedatetime']);
+        $this->assertSame(
+            ['strftimedatefullshort', 'strftimedate', 'strftimedatemonthabbr', 'strftimedaydate'],
+            array_keys($column->get_format_options('date')['format']['choices'])
+        );
+
+        /** @var \tool_mureport_generator $generator */
+        $generator = $this->getDataGenerator()->get_plugin_generator('tool_mureport');
+        $generator->create_report_column(['report' => test_fixture_users::class, 'selector' => 'auser:fullname']);
+        $generator->create_report_column(['report' => test_fixture_users::class, 'selector' => 'auser:timecreated',
+            'format' => '{"format":"strftimedaydatetime"}']);
+        $this->assertSame(userdate($created, get_string('strftimedaydatetime', 'core_langconfig')), $cell());
+
+        global $DB;
+        $reportid = (int)\tool_mureport\mureport\util\registry::get_system_report(test_fixture_users::class)->id;
+        $DB->set_field('tool_mureport_report', 'columnsjson', json_encode([
+            ['selector' => 'auser:timecreated', 'formatter' => 'date', 'format' => ['format' => 'strftimedaydate']],
+        ]), ['id' => $reportid]);
+        $this->assertSame(userdate($created, get_string('strftimedaydate', 'core_langconfig')), $cell());
+        $DB->set_field('tool_mureport_report', 'columnsjson', json_encode([
+            ['selector' => 'auser:timecreated', 'formatter' => 'date', 'format' => ['format' => 'strftimedatetime']],
+        ]), ['id' => $reportid]);
+        $this->assertSame(userdate($created, get_string('strftimedate', 'core_langconfig')), $cell());
     }
 
     public function test_export(): void {

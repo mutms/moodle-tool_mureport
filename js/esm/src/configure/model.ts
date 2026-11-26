@@ -44,6 +44,18 @@ export interface ColumnEntry extends ConfigItem {
     formatter: string | null;
     /** Default formatter of the column, null when there is no choice. */
     defaultformatter: string | null;
+    /** Options of the shown formatter, titles and labels are HTML, null value means the default. */
+    formatoptions: FormatOption[];
+}
+
+/** Option of column formatter, title and labels are HTML. */
+export interface FormatOption {
+    name: string;
+    title: string;
+    /** Chosen value, null means the default. */
+    value: string | null;
+    default: string;
+    choices: {value: string; label: string}[];
 }
 
 /** Filter that is offered or may be offered. */

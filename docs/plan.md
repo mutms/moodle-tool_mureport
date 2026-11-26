@@ -181,13 +181,10 @@ formatter options and `requires()`, constraint classes, JSON contract of routes 
   configuration, privacy state and code access shown in the editor, highlight of the edited column in the
   table. Tenant variants are separate report records, audience layers (if needed) get their own table;
   security only tightens.
-- Column formatter options in the configuration editor (column details panel, next to the built formatter choice): formatters declare their options
-  with types and defaults (date format of timestamps, decimal places, enumeration display, text length),
-  columns may narrow or fix them; stored in the column entry of the overlay as `format: {name: value}`, cleaned
-  against the declared options on every load (invalid values ignored, never breaking); the editor renders
-  controls from option types, no formatter specific UI. Options change screen and text exports, XLSX and ODS
-  keep typed values with matching cell formats where possible. Same for aggregated reports: the editor with
-  live preview and switchable reload is the intended way to build them.
+- More column formatter options (built: choice of formatter and `core_langconfig` date formats of timestamps):
+  decimal places, enumeration display, text length; options change screen and text exports, XLSX and ODS keep typed
+  values with matching cell formats where possible. Same for aggregated reports: the editor with live preview and
+  switchable reload is the intended way to build them.
 - Report tools menu: built with Configure report, configuration page and Show report SQL (developer debugging
   and site configuration only, SQL never executed for showing, database errors shown with the SQL), performance
   line in the footer. Later: Explain query, database errors of exports the same way.

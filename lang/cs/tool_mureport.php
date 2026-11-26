@@ -51,6 +51,7 @@ $string['export_sheet'] = 'List';
 $string['export_xlsx'] = 'Tabulka Excel (.xlsx)';
 $string['formatter_date'] = 'Datum';
 $string['formatter_datetime'] = 'Datum a čas';
+$string['formatter_format'] = 'Formát data';
 $string['formatter_fullname'] = 'Jméno';
 $string['formatter_link'] = 'Jméno s odkazem';
 $string['formatter_picturelink'] = 'Obrázek a jméno';

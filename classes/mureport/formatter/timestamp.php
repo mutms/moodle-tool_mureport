@@ -44,6 +44,47 @@ final class timestamp extends formatter {
     ) {
     }
 
+    /** @var string[] date formats from core_langconfig offered to administrators */
+    public const DATE_FORMATS = ['strftimedatefullshort', 'strftimedate', 'strftimedatemonthabbr', 'strftimedaydate'];
+    /** @var string[] date and time formats from core_langconfig offered to administrators */
+    public const DATETIME_FORMATS = ['strftimedatetimeshort', 'strftimedatetime', 'strftimedaydatetime', 'strftimerecentfull'];
+
+    #[\Override]
+    public function get_options(): array {
+        $sample = self::get_sample_time();
+        $choices = [];
+        $formats = $this->withtime ? self::DATETIME_FORMATS : self::DATE_FORMATS;
+        if (!in_array($this->format, $formats, true)) {
+            $formats[] = $this->format;
+        }
+        foreach ($formats as $format) {
+            $choices[$format] = userdate($sample, get_string($format, 'core_langconfig'));
+        }
+        return ['format' => [
+            'title' => get_string('formatter_format', 'tool_mureport'),
+            'default' => $this->format,
+            'choices' => $choices,
+        ]];
+    }
+
+    #[\Override]
+    public function with_options(array $values): formatter {
+        if (!isset($values['format']) || $values['format'] === $this->format) {
+            return $this;
+        }
+        return new self($values['format'], $this->withtime);
+    }
+
+    /**
+     * Returns sample time showing differences of formats: 23 March 16:05 of this year in the user timezone,
+     * the day is above 12, the month and minutes need padding, the hour differs in 12 and 24 hour clock.
+     *
+     * @return int
+     */
+    public static function get_sample_time(): int {
+        return make_timestamp((int)date('Y'), 3, 23, 16, 5);
+    }
+
     #[\Override]
     public function display(cell $cell): string {
         $value = $cell->get_value();

@@ -81,6 +81,7 @@ final class configuration {
                 'formatter' => isset($choices[$entry['formatter'] ?? '']) ? $entry['formatter'] : null,
                 'defaultformatter' => $choices
                     ? self::get_selector_column($inspector, $entry['selector'])->get_default_formatter_id() : null,
+                'formatoptions' => self::export_format_options($inspector, $entry),
             ];
         }
         $addable = [];
@@ -104,6 +105,78 @@ final class configuration {
     private static function get_selector_column(system_report $inspector, string $selector): ?column {
         $columns = $inspector->get_selector_columns($selector);
         return (count($columns) === 1 && isset($columns[$selector])) ? $columns[$selector] : null;
+    }
+
+    /**
+     * Returns formatter chosen in configured entry of selector, null means the column default.
+     *
+     * @param system_report $inspector
+     * @param string $selector
+     * @return string|null
+     */
+    public static function get_entry_formatter(system_report $inspector, string $selector): ?string {
+        foreach (overlay::get_entries($inspector, overlay::TYPE_COLUMN) as $entry) {
+            if ($entry['selector'] === $selector) {
+                $choices = self::get_formatter_choices($inspector, $selector);
+                return isset($choices[$entry['formatter'] ?? '']) ? $entry['formatter'] : null;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Returns option values the formatter of selector accepts.
+     *
+     * @param system_report $inspector
+     * @param string $selector
+     * @param string|null $formatter formatter id, null means the column default
+     * @param mixed $values
+     * @return array name => value
+     */
+    public static function clean_format_options(
+        system_report $inspector,
+        string $selector,
+        ?string $formatter,
+        mixed $values
+    ): array {
+        $column = self::get_selector_column($inspector, $selector);
+        if (!$column) {
+            return [];
+        }
+        $formatters = $column->get_formatters();
+        $instance = $formatters[$formatter ?? $column->get_default_formatter_id()] ?? null;
+        return $instance ? $instance->clean_options($values) : [];
+    }
+
+    /**
+     * Returns editor data of options of the column formatter.
+     *
+     * @param system_report $inspector
+     * @param array $entry column entry
+     * @return array list of ['name', 'title', 'value', 'default', 'choices' => list of ['value', 'label']]
+     */
+    private static function export_format_options(system_report $inspector, array $entry): array {
+        $column = self::get_selector_column($inspector, $entry['selector']);
+        if (!$column) {
+            return [];
+        }
+        $formatter = self::get_entry_formatter($inspector, $entry['selector']);
+        $values = self::clean_format_options($inspector, $entry['selector'], $formatter, $entry['format'] ?? null);
+        $result = [];
+        foreach ($column->get_format_options($formatter) as $name => $option) {
+            $choices = [];
+            foreach ($option['choices'] as $value => $label) {
+                $choices[] = ['value' => (string)$value, 'label' => clean_string($label)];
+            }
+            $result[] = [
+                'name' => $name,
+                'title' => clean_string($option['title']),
+                'value' => $values[$name] ?? null,
+                'default' => (string)$option['default'],
+                'choices' => $choices,
+            ];
+        }
+        return $result;
     }
 
     /**

@@ -51,6 +51,7 @@ $string['export_sheet'] = 'Tabellenblatt';
 $string['export_xlsx'] = 'Excel-Tabelle (.xlsx)';
 $string['formatter_date'] = 'Datum';
 $string['formatter_datetime'] = 'Datum und Uhrzeit';
+$string['formatter_format'] = 'Datumsformat';
 $string['formatter_fullname'] = 'Name';
 $string['formatter_link'] = 'Verlinkter Name';
 $string['formatter_picturelink'] = 'Bild und Name';

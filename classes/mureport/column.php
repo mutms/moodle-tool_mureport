@@ -71,6 +71,8 @@ final class column {
     private array $formatters = [];
     /** @var array titles of formatters offered to administrators, id => lang_string|string */
     private array $formattertitles = [];
+    /** @var array option values of formatters from configuration, name => value, invalid values are ignored */
+    private array $formatoptions = [];
     /** @var string|null default formatter id */
     private ?string $defaultformatter = null;
     /** @var Closure|null site availability check */
@@ -646,7 +648,7 @@ final class column {
     /**
      * Returns formatters administrators may choose from, only when there is a choice.
      *
-     * @return string[] id => plain text title, empty when fewer than two formatters have titles
+     * @return string[] id => plain text title, empty unless the default and at least one more formatter have titles
      */
     public function get_formatter_choices(): array {
         $titles = $this->formattertitles;
@@ -663,7 +665,10 @@ final class column {
                 $result[$id] = (string)$titles[$id];
             }
         }
-        return count($result) > 1 ? $result : [];
+        if (count($result) < 2 || !isset($result[$this->get_default_formatter_id()])) {
+            return [];
+        }
+        return $result;
     }
 
     /**
@@ -727,9 +732,31 @@ final class column {
      */
     public function get_formatter(): formatter {
         $formatters = $this->get_formatters();
-        if ($this->defaultformatter !== null) {
-            return $formatters[$this->defaultformatter];
-        }
-        return reset($formatters);
+        $formatter = ($this->defaultformatter !== null) ? $formatters[$this->defaultformatter] : reset($formatters);
+        $values = $formatter->clean_options($this->formatoptions);
+        return $values ? $formatter->with_options($values) : $formatter;
+    }
+
+    /**
+     * Set option values of the default formatter from configuration, invalid values are ignored.
+     *
+     * @param array $values name => value
+     * @return self
+     */
+    public function set_format_options(array $values): self {
+        $this->formatoptions = $values;
+        return $this;
+    }
+
+    /**
+     * Returns options of formatter for the configuration editor.
+     *
+     * @param string|null $id formatter id, null means the default formatter
+     * @return array name => ['title' => string, 'default' => string, 'choices' => [value => label]]
+     */
+    public function get_format_options(?string $id = null): array {
+        $formatters = $this->get_formatters();
+        $formatter = $formatters[$id ?? $this->get_default_formatter_id()] ?? null;
+        return $formatter ? $formatter->get_options() : [];
     }
 }

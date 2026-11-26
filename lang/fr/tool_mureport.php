@@ -51,6 +51,7 @@ $string['export_sheet'] = 'Feuille';
 $string['export_xlsx'] = 'Classeur Excel (.xlsx)';
 $string['formatter_date'] = 'Date';
 $string['formatter_datetime'] = 'Date et heure';
+$string['formatter_format'] = 'Format de date';
 $string['formatter_fullname'] = 'Nom';
 $string['formatter_link'] = 'Nom avec lien';
 $string['formatter_picturelink'] = 'Image et nom';

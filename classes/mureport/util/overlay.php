@@ -68,8 +68,8 @@ final class overlay {
      *
      * @param string|null $json
      * @param string $type
-     * @return array|null list of ['selector' => string, 'title' => ?string] + flags, columns have also 'formatter' => ?string,
-     *     filters 'preset' => bool and 'presetvalue' => ?array, null means code defaults
+     * @return array|null list of ['selector' => string, 'title' => ?string] + flags, columns have also 'formatter' => ?string
+     *     and 'format' => ?array, filters 'preset' => bool and 'presetvalue' => ?array, null means code defaults
      */
     public static function decode(?string $json, string $type): ?array {
         $flags = self::get_flags($type);
@@ -97,6 +97,7 @@ final class overlay {
             $entry['title'] = self::clean_title($item['title'] ?? null);
             if ($type === self::TYPE_COLUMN) {
                 $entry['formatter'] = self::clean_formatter($item['formatter'] ?? null);
+                $entry['format'] = self::clean_format($item['format'] ?? null);
             }
             if ($type === self::TYPE_FILTER) {
                 $entry['preset'] = is_bool($item['preset'] ?? null) ? $item['preset'] : false;
@@ -213,6 +214,25 @@ final class overlay {
     }
 
     /**
+     * Clean formatter option values, names and values are checked again by the formatter when used.
+     *
+     * @param mixed $format
+     * @return array|null name => value, null means formatter defaults
+     */
+    public static function clean_format(mixed $format): ?array {
+        if (!is_array($format)) {
+            return null;
+        }
+        $result = [];
+        foreach ($format as $name => $value) {
+            if (is_string($name) && preg_match('/^[a-z][a-z0-9]*$/D', $name) && is_string($value) && strlen($value) <= 100) {
+                $result[$name] = $value;
+            }
+        }
+        return $result ?: null;
+    }
+
+    /**
      * Returns current list of report, configured or code defaults.
      *
      * @param system_report $inspector
@@ -226,7 +246,7 @@ final class overlay {
         }
         if ($type === self::TYPE_COLUMN) {
             return array_map(
-                fn(array $entry): array => $entry + ['title' => null, 'formatter' => null],
+                fn(array $entry): array => $entry + ['title' => null, 'formatter' => null, 'format' => null],
                 $inspector->get_default_column_selectors()
             );
         }
@@ -342,7 +362,7 @@ final class overlay {
         $entries = self::get_entries($inspector, $type);
         $entry = ['selector' => $selector] + self::get_flags($type) + ['title' => null];
         if ($type === self::TYPE_COLUMN) {
-            $entries[] = $entry + ['formatter' => null];
+            $entries[] = $entry + ['formatter' => null, 'format' => null];
         } else {
             $entry += ['preset' => false, 'presetvalue' => null];
             $order = array_flip($inspector->get_filter_names());
@@ -403,7 +423,8 @@ final class overlay {
      * @param string $type
      * @param string $selector
      * @param array $values flag => bool, 'title' => custom title template or null,
-     *     columns also 'formatter' => formatter id or null, filters also 'preset' => bool and 'presetvalue' => array or null
+     *     columns also 'formatter' => formatter id or null and 'format' => formatter options or null,
+     *     filters also 'preset' => bool and 'presetvalue' => array or null
      * @param int $revision
      */
     public static function update_entry(
@@ -425,6 +446,9 @@ final class overlay {
         }
         if ($type === self::TYPE_COLUMN && array_key_exists('formatter', $values)) {
             $entries[$index]['formatter'] = self::clean_formatter($values['formatter']);
+        }
+        if ($type === self::TYPE_COLUMN && array_key_exists('format', $values)) {
+            $entries[$index]['format'] = self::clean_format($values['format']);
         }
         if ($type === self::TYPE_FILTER) {
             if (array_key_exists('preset', $values)) {

@@ -47,6 +47,7 @@ $string['export_sheet'] = 'Sheet';
 $string['export_xlsx'] = 'Excel spreadsheet (.xlsx)';
 $string['formatter_date'] = 'Date';
 $string['formatter_datetime'] = 'Date and time';
+$string['formatter_format'] = 'Date format';
 $string['formatter_fullname'] = 'Name';
 $string['formatter_link'] = 'Linked name';
 $string['formatter_picturelink'] = 'Picture and name';

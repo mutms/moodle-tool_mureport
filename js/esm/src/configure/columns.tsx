@@ -180,6 +180,34 @@ const Details = ({entry, index, count, strings, onChange}: {
                             ))}
                         </select>
                     </>)}
+                    {entry.formatoptions.map((option) => (
+                        <div key={option.name}>
+                            <label className="form-label mb-1 mt-3" htmlFor={`${id}format${option.name}`}>
+                                {plainText(option.title)}
+                            </label>
+                            <select className="form-select form-select-sm" id={`${id}format${option.name}`}
+                                value={option.value ?? ''}
+                                data-format={option.name} onChange={(event) => {
+                                    const format: Record<string, string> = {};
+                                    entry.formatoptions.forEach((other) => {
+                                        if (other.name !== option.name && other.value !== null) {
+                                            format[other.name] = other.value;
+                                        }
+                                    });
+                                    if (event.target.value !== '') {
+                                        format[option.name] = event.target.value;
+                                    }
+                                    update({format: Object.keys(format).length ? format : null});
+                                }}>
+                                <option value="">{strings.report_settingdefault.replace('{$a}', plainText(
+                                    option.choices.find((choice) => choice.value === option.default)?.label ?? ''
+                                ))}</option>
+                                {option.choices.map((choice) => (
+                                    <option key={choice.value} value={choice.value}>{plainText(choice.label)}</option>
+                                ))}
+                            </select>
+                        </div>
+                    ))}
                 </div>
                 <div className="col-md-4">
                     {Object.entries(entry.flags).map(([flag, value]) => (

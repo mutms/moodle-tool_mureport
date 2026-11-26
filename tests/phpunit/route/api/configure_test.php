@@ -162,6 +162,7 @@ final class configure_test extends route_testcase {
         $payload = $this->post('/configure/entry', $body + ['revision' => 5, 'type' => 'column', 'selector' => 'auser:fullname',
             'values' => ['formatter' => 'unknown']]);
         $this->assertNull($fullname($payload)['formatter']);
+        $this->assertSame([], $fullname($payload)['formatoptions']);
 
         $payload = $this->post('/configure/remove', $body + ['revision' => 6, 'type' => 'column', 'selector' => 'auser:suspended']);
         $this->assertNotContains('auser:suspended', array_column($payload['columns']['entries'], 'selector'));
@@ -212,6 +213,39 @@ final class configure_test extends route_testcase {
         $this->assertSame('Find people', $report->export_structure()['multisearch']);
         $this->post('/configure/setting', $body + ['revision' => 16, 'name' => 'multisearchlabel', 'text' => '']);
         $this->assertSame('Search users', test_fixture_users::make_instance()->export_structure()['multisearch']);
+    }
+
+    public function test_format_options(): void {
+        $this->setAdminUser();
+        $body = ['reportid' => $this->get_reportid()];
+        $entry = fn(array $payload): array => current(array_filter(
+            $payload['columns']['entries'],
+            fn(array $entry): bool => $entry['selector'] === 'auser:timecreated'
+        ));
+
+        $payload = $this->post('/configure/add', $body + ['revision' => 1, 'type' => 'column', 'selector' => 'auser:timecreated']);
+        $options = $entry($payload)['formatoptions'];
+        $this->assertSame(['format'], array_column($options, 'name'));
+        $this->assertSame('strftimedatetimeshort', $options[0]['default']);
+        $this->assertNull($options[0]['value']);
+        $this->assertCount(4, $options[0]['choices']);
+
+        $payload = $this->post('/configure/entry', $body + ['revision' => 2, 'type' => 'column', 'selector' => 'auser:timecreated',
+            'values' => ['format' => ['format' => 'strftimedatetime', 'other' => 'x']]]);
+        $this->assertSame('strftimedatetime', $entry($payload)['formatoptions'][0]['value']);
+
+        $payload = $this->post('/configure/entry', $body + ['revision' => 3, 'type' => 'column', 'selector' => 'auser:timecreated',
+            'values' => ['format' => ['format' => 'strftimedate']]]);
+        $this->assertNull($entry($payload)['formatoptions'][0]['value']);
+
+        $payload = $this->post('/configure/entry', $body + ['revision' => 4, 'type' => 'column', 'selector' => 'auser:timecreated',
+            'values' => ['format' => ['format' => 'strftimedaydatetime']]]);
+        $this->assertSame('strftimedaydatetime', $entry($payload)['formatoptions'][0]['value']);
+        $payload = $this->post('/configure/entry', $body + ['revision' => 5, 'type' => 'column', 'selector' => 'auser:timecreated',
+            'values' => ['formatter' => 'date']]);
+        $this->assertSame('date', $entry($payload)['formatter']);
+        $this->assertNull($entry($payload)['formatoptions'][0]['value']);
+        $this->assertSame('strftimedate', $entry($payload)['formatoptions'][0]['default']);
     }
 
     public function test_filter(): void {

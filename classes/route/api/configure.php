@@ -282,6 +282,13 @@ class configure {
                 $choices = configuration::get_formatter_choices($inspector, $selector);
                 $changes['formatter'] = is_string($values['formatter']) && isset($choices[$values['formatter']])
                     ? $values['formatter'] : null;
+                $changes['format'] = null;
+            }
+            if ($type === overlay::TYPE_COLUMN && array_key_exists('format', $values)) {
+                $formatter = array_key_exists('formatter', $changes) ? $changes['formatter']
+                    : configuration::get_entry_formatter($inspector, $selector);
+                $format = configuration::clean_format_options($inspector, $selector, $formatter, $values['format']);
+                $changes['format'] = $format ?: null;
             }
             if ($type === overlay::TYPE_FILTER) {
                 $filter = configuration::get_filter($inspector, $selector);

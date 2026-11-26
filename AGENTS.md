@@ -98,10 +98,15 @@ tool_muprog\mureport\
   (spreadsheets, CSV, HTML, PDF), export defaults to the column type value (`export_value::from_cell()`).
   Columns pick one by stable id (`add_formatter($id, display closure, ?export closure, ?title)`,
   `set_default_formatter()`). Formatters with a title are offered in the column settings of the configuration editor when
-  there are at least two ("Display", stored as `formatter` in the column entry of the overlay, a choice the column does
+  there are at least two and the default is one of them ("Display", stored as `formatter` in the column entry of the overlay, a choice the column does
   not offer any more falls back to the code default); timestamps offer Date and time / Date, users full name Name, Linked
   name, Picture and name, Picture, name and status. Titles are for formatters that make sense to switch, not for every
-  formatter. Exports read rows in chunks by keys (`query::export_chunks()`), writers stream
+  formatter.
+  Formatters may declare options (`get_options()`: name => title, default, choices; `with_options()` returns the
+  formatter with the values), shown as selects next to "Display" and stored as `format: {name: value}` in the column
+  entry, values not offered by the shown formatter are ignored, changing the formatter clears them. Timestamps offer
+  `core_langconfig` date formats (date or date and time by the formatter, never custom strftime strings), labelled with
+  the sample 23 March 16:05 of this year in the viewer timezone (`timestamp::get_sample_time()`). Exports read rows in chunks by keys (`query::export_chunks()`), writers stream
   and are 100% ours, no Moodle dataformat or OpenSpout.
 - Text to the browser is HTML: plain text through `clean_string()` (not `s()`); exports are plain UTF-8
   (`export_value::text()`, `text_from_html()` for HTML labels); search and filter values stay as typed.

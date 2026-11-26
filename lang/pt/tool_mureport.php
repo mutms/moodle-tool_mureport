@@ -51,6 +51,7 @@ $string['export_sheet'] = 'Folha';
 $string['export_xlsx'] = 'Folha de cálculo Excel (.xlsx)';
 $string['formatter_date'] = 'Data';
 $string['formatter_datetime'] = 'Data e hora';
+$string['formatter_format'] = 'Formato de data';
 $string['formatter_fullname'] = 'Nome';
 $string['formatter_link'] = 'Nome com ligação';
 $string['formatter_picturelink'] = 'Imagem e nome';

@@ -54,4 +54,43 @@ abstract class formatter {
     public function export(cell $cell): export_value {
         return export_value::from_cell($cell);
     }
+
+    /**
+     * Returns options administrators may change in the column settings.
+     *
+     * @return array name => ['title' => string, 'default' => string, 'choices' => [value => plain text label]]
+     */
+    public function get_options(): array {
+        return [];
+    }
+
+    /**
+     * Returns formatter with option values, values are already checked against get_options().
+     *
+     * @param array $values name => value
+     * @return formatter
+     */
+    public function with_options(array $values): formatter {
+        return $this;
+    }
+
+    /**
+     * Returns option values that are declared by get_options(), invalid values are ignored.
+     *
+     * @param mixed $values
+     * @return array name => value
+     */
+    final public function clean_options(mixed $values): array {
+        if (!is_array($values)) {
+            return [];
+        }
+        $result = [];
+        foreach ($this->get_options() as $name => $option) {
+            $value = $values[$name] ?? null;
+            if (is_string($value) && array_key_exists($value, $option['choices'])) {
+                $result[$name] = $value;
+            }
+        }
+        return $result;
+    }
 }

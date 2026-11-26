@@ -49,10 +49,17 @@ final class overlay_test extends \advanced_testcase {
         ]);
         $this->assertSame([
             ['selector' => 'auser:email', 'checkcolumn' => false, 'checkcell' => true, 'showtitle' => false, 'title' => null,
-                'formatter' => null],
+                'formatter' => null, 'format' => null],
             ['selector' => 'auser:city', 'checkcolumn' => true, 'checkcell' => true, 'showtitle' => false, 'title' => null,
-                'formatter' => null],
+                'formatter' => null, 'format' => null],
         ], overlay::decode($json, overlay::TYPE_COLUMN));
+        $this->assertSame(
+            [['format' => 'strftimedate'], null],
+            array_column(overlay::decode(json_encode([
+                ['selector' => 'auser:lastaccess', 'format' => ['format' => 'strftimedate', 'Bad' => 'x', 'other' => 5]],
+                ['selector' => 'auser:email', 'format' => 'x'],
+            ]), overlay::TYPE_COLUMN), 'format')
+        );
         $this->assertSame(
             ['picturelink', null, null],
             array_column(overlay::decode(json_encode([
@@ -116,7 +123,7 @@ final class overlay_test extends \advanced_testcase {
             array_column($entries, 'selector')
         );
         $expected = ['selector' => 'auser:email', 'checkcolumn' => false, 'checkcell' => true, 'showtitle' => false,
-            'title' => 'Work {$a->title}', 'formatter' => null];
+            'title' => 'Work {$a->title}', 'formatter' => null, 'format' => null];
         $this->assertSame($expected, $entries[3]);
         $this->assertSame(6, (int)$DB->get_field('tool_mureport_report', 'revision', ['id' => $reportid]));
 
@@ -212,7 +219,7 @@ final class overlay_test extends \advanced_testcase {
         $generator = $this->getDataGenerator()->get_plugin_generator('tool_mureport');
         $entry = $generator->create_report_column(['report' => 'Users test report', 'selector' => 'auser:email', 'checkcell' => '0', 'title' => 'Work {$a->title}']);
         $expected = ['selector' => 'auser:email', 'checkcolumn' => true, 'checkcell' => false, 'showtitle' => false,
-            'title' => 'Work {$a->title}', 'formatter' => null];
+            'title' => 'Work {$a->title}', 'formatter' => null, 'format' => null];
         $this->assertSame($expected, $entry);
         $generator->create_report_column(['report' => test_fixture_users::class, 'selector' => 'auser:city']);
         $generator->create_report_filter(['report' => 'Users test report', 'selector' => 'auser:city', 'checkfilter' => '0']);

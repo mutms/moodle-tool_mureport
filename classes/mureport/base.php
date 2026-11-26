@@ -393,6 +393,9 @@ abstract class base {
                 ) {
                     $column->set_default_formatter($entry['formatter']);
                 }
+                if (isset($entry['format']) && $id === $entry['selector']) {
+                    $column->set_format_options($entry['format']);
+                }
                 if ($column->is_available() && $column->is_allowed()) {
                     $this->columns[$id] = $column;
                 } else {
