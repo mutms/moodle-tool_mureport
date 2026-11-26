@@ -66,7 +66,7 @@ final class reports_test extends \advanced_testcase {
 
         $report = reports::make_instance();
         $this->assertFalse($report->is_export_allowed());
-        $rows = $report->get_query()->get_page(new request([]))->export_rows();
+        $rows = $report->get_query()->get_page(new request([], null, 0, 100))->export_rows();
         $titles = array_map(fn(array $row) => strip_tags($row['cells']['mureport:title']), $rows);
         $this->assertContains('Users test report', $titles);
         $this->assertContains('System reports', $titles);

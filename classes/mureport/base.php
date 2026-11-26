@@ -384,7 +384,9 @@ abstract class base {
                 }
                 $column->set_checks($entry['checkcolumn'], $entry['checkcell']);
                 $column->set_title_visible($entry['showtitle']);
-                $column->set_custom_title($entry['title'] ?? null);
+                if (isset($entry['title'])) {
+                    $column->set_custom_title($entry['title']);
+                }
                 if ($column->is_available() && $column->is_allowed()) {
                     $this->columns[$id] = $column;
                 } else {
@@ -398,7 +400,9 @@ abstract class base {
                     continue;
                 }
                 $filter->set_checks($entry['checkfilter']);
-                $filter->set_custom_title($entry['title'] ?? null);
+                if (isset($entry['title'])) {
+                    $filter->set_custom_title($entry['title']);
+                }
                 if ($filter->is_available() && $filter->is_allowed()) {
                     $this->filters[$id] = $filter;
                     if ($entry['multisearch'] && $filter->supports_multisearch()) {
