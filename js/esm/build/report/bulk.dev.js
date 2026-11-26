@@ -12,6 +12,7 @@ import { Fragment, jsxDEV } from "react/jsx-dev-runtime";
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import config from "@moodle/lms/core/config";
+import Pending from "@moodle/lms/core/pending";
 import { requireAsync } from "@moodle/lms/core/amd";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { fillString, togglePageSelected, toggleSelected } from "../state";
@@ -56,14 +57,22 @@ const useBulk = /* @__PURE__ */ __name((max) => {
 }, "useBulk");
 const openBulkDialog = /* @__PURE__ */ __name((action, selected, trigger, onSubmitted) => {
   trigger.addEventListener("muform:dialog-submitted", onSubmitted, { once: true });
-  import("@moodle/lms/tool_mulib/muform/dialog").then(({ open }) => open({
-    url: action.url,
-    title: plainText(action.title),
-    size: action.dialog,
-    action: "nothing",
-    trigger,
-    data: { [action.parameter]: selected.join(",") }
-  })).then(() => trigger.removeEventListener("muform:dialog-submitted", onSubmitted)).catch(() => trigger.removeEventListener("muform:dialog-submitted", onSubmitted));
+  const pending = new Pending("tool_mureport/report:bulkdialog");
+  import("@moodle/lms/tool_mulib/muform/dialog").then(({ open }) => {
+    const closed = open({
+      url: action.url,
+      title: plainText(action.title),
+      size: action.dialog,
+      action: "nothing",
+      trigger,
+      data: { [action.parameter]: selected.join(",") }
+    });
+    pending.resolve();
+    return closed;
+  }).then(() => trigger.removeEventListener("muform:dialog-submitted", onSubmitted)).catch(() => {
+    pending.resolve();
+    trigger.removeEventListener("muform:dialog-submitted", onSubmitted);
+  });
 }, "openBulkDialog");
 const BulkMenu = /* @__PURE__ */ __name(({ actions, strings, onPick }) => {
   const [open, setOpen] = useState(false);
@@ -87,7 +96,7 @@ const BulkMenu = /* @__PURE__ */ __name(({ actions, strings, onPick }) => {
           " ",
           /* @__PURE__ */ jsxDEV("span", { "aria-hidden": "true", children: "\u25BE" }, void 0, false, {
             fileName: "public/admin/tool/mureport/js/esm/src/report/bulk.tsx",
-            lineNumber: 164,
+            lineNumber: 173,
             columnNumber: 39
           })
         ]
@@ -96,7 +105,7 @@ const BulkMenu = /* @__PURE__ */ __name(({ actions, strings, onPick }) => {
       true,
       {
         fileName: "public/admin/tool/mureport/js/esm/src/report/bulk.tsx",
-        lineNumber: 162,
+        lineNumber: 171,
         columnNumber: 13
       }
     ),
@@ -122,13 +131,13 @@ const BulkMenu = /* @__PURE__ */ __name(({ actions, strings, onPick }) => {
             false,
             {
               fileName: "public/admin/tool/mureport/js/esm/src/report/bulk.tsx",
-              lineNumber: 176,
+              lineNumber: 185,
               columnNumber: 29
             }
           ),
           /* @__PURE__ */ jsxDEV("span", { dangerouslySetInnerHTML: { __html: action.title } }, void 0, false, {
             fileName: "public/admin/tool/mureport/js/esm/src/report/bulk.tsx",
-            lineNumber: 178,
+            lineNumber: 187,
             columnNumber: 29
           })
         ]
@@ -137,17 +146,17 @@ const BulkMenu = /* @__PURE__ */ __name(({ actions, strings, onPick }) => {
       true,
       {
         fileName: "public/admin/tool/mureport/js/esm/src/report/bulk.tsx",
-        lineNumber: 169,
+        lineNumber: 178,
         columnNumber: 25
       }
     )) }, void 0, false, {
       fileName: "public/admin/tool/mureport/js/esm/src/report/bulk.tsx",
-      lineNumber: 167,
+      lineNumber: 176,
       columnNumber: 17
     })
   ] }, void 0, true, {
     fileName: "public/admin/tool/mureport/js/esm/src/report/bulk.tsx",
-    lineNumber: 161,
+    lineNumber: 170,
     columnNumber: 9
   });
 }, "BulkMenu");
@@ -162,29 +171,29 @@ const BulkBar = /* @__PURE__ */ __name(({ action, selected: ids, rows = [], max,
         " ",
         /* @__PURE__ */ jsxDEV("small", { className: "tool_mureport-muted", children: strings.bulkmaximum }, void 0, false, {
           fileName: "public/admin/tool/mureport/js/esm/src/report/bulk.tsx",
-          lineNumber: 211,
+          lineNumber: 220,
           columnNumber: 40
         })
       ] }, void 0, true, {
         fileName: "public/admin/tool/mureport/js/esm/src/report/bulk.tsx",
-        lineNumber: 211,
+        lineNumber: 220,
         columnNumber: 37
       }),
       notshown > 0 && /* @__PURE__ */ jsxDEV(Fragment, { children: [
         " ",
         /* @__PURE__ */ jsxDEV("small", { className: "tool_mureport-muted", children: fillString(strings.bulknotshown, notshown) }, void 0, false, {
           fileName: "public/admin/tool/mureport/js/esm/src/report/bulk.tsx",
-          lineNumber: 212,
+          lineNumber: 221,
           columnNumber: 37
         })
       ] }, void 0, true, {
         fileName: "public/admin/tool/mureport/js/esm/src/report/bulk.tsx",
-        lineNumber: 212,
+        lineNumber: 221,
         columnNumber: 34
       })
     ] }, void 0, true, {
       fileName: "public/admin/tool/mureport/js/esm/src/report/bulk.tsx",
-      lineNumber: 209,
+      lineNumber: 218,
       columnNumber: 13
     }),
     /* @__PURE__ */ jsxDEV(
@@ -200,18 +209,18 @@ const BulkBar = /* @__PURE__ */ __name(({ action, selected: ids, rows = [], max,
       false,
       {
         fileName: "public/admin/tool/mureport/js/esm/src/report/bulk.tsx",
-        lineNumber: 214,
+        lineNumber: 223,
         columnNumber: 13
       }
     ),
     /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-sm btn-secondary", onClick: onCancel, children: strings.bulkcancel }, void 0, false, {
       fileName: "public/admin/tool/mureport/js/esm/src/report/bulk.tsx",
-      lineNumber: 217,
+      lineNumber: 226,
       columnNumber: 13
     })
   ] }, void 0, true, {
     fileName: "public/admin/tool/mureport/js/esm/src/report/bulk.tsx",
-    lineNumber: 208,
+    lineNumber: 217,
     columnNumber: 9
   });
 }, "BulkBar");

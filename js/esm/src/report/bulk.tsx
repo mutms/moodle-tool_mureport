@@ -25,6 +25,7 @@
  */
 
 import config from '@moodle/lms/core/config';
+import Pending from '@moodle/lms/core/pending';
 import {requireAsync} from '@moodle/lms/core/amd';
 import {useCallback, useEffect, useRef, useState, type ReactNode} from 'react';
 import {fillString, togglePageSelected, toggleSelected, type ActionNotification, type BulkAction, type Row} from '../state';
@@ -126,17 +127,25 @@ export const useBulk = (max: number): BulkMode => {
  */
 export const openBulkDialog = (action: BulkAction, selected: string[], trigger: HTMLElement, onSubmitted: () => void): void => {
     trigger.addEventListener('muform:dialog-submitted', onSubmitted, {once: true});
+    const pending = new Pending('tool_mureport/report:bulkdialog');
     import('@moodle/lms/tool_mulib/muform/dialog')
-        .then(({open}) => open({
-            url: action.url,
-            title: plainText(action.title),
-            size: action.dialog,
-            action: 'nothing',
-            trigger,
-            data: {[action.parameter]: selected.join(',')},
-        }))
+        .then(({open}) => {
+            const closed = open({
+                url: action.url,
+                title: plainText(action.title),
+                size: action.dialog,
+                action: 'nothing',
+                trigger,
+                data: {[action.parameter]: selected.join(',')},
+            });
+            pending.resolve();
+            return closed;
+        })
         .then(() => trigger.removeEventListener('muform:dialog-submitted', onSubmitted))
-        .catch(() => trigger.removeEventListener('muform:dialog-submitted', onSubmitted));
+        .catch(() => {
+            pending.resolve();
+            trigger.removeEventListener('muform:dialog-submitted', onSubmitted);
+        });
 };
 
 /**

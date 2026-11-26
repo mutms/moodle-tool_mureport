@@ -240,6 +240,16 @@ tool_muprog\mureport\
   uses core `profile_field_base::is_visible()` for the target user, in the course context of course reports
   (`row::get_report_context()`), in the user context otherwise. Filters and sorting only for fields visible to
   everyone or with `viewalldetails`.
+- Custom fields: `mureport\customfields` owned by an entity (`new customfields($this, component, area)`), only fields of
+  the handler's own area, never shared custom fields. Items `customfield:shortname`, placeholder `allcustomfields`,
+  helper joins `alias_cfID` to `customfield_data` (instance id = entity key), values fall back to the field default
+  for existing entity records. Types: checkbox boolean, date timestamp (Date unless the field includes time), select
+  enumeration and checkboxes filter, number and `decvalue` decimal, `intvalue` integer, text, textarea and other
+  types display through the data controller `export_value()`, textarea is not sortable. Access closures from the
+  entity: `set_unrestricted()` (filters, sorting, no row checks), `set_cell_visibility()` (default handler
+  `can_view()`), `set_allowed()`. MuTMS entities mirror their handler visibility flags with row contexts; reports
+  whose rows are already restricted to the managers capability call `set_customfields_managed()` on the entity
+  (cohorts only when the viewer holds `moodle/cohort:view` or `:manage` in the report context).
 - Site availability (`is_available()`, cheap, no user) is separate from access; unavailable reports are left out
   everywhere. Examples are available on Behat sites and with developer debugging only.
 - Removing a report class needs an upgrade step purging its data through a tool_mureport helper (no automatic

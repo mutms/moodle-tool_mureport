@@ -28,6 +28,7 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+$string['allcustomfields'] = 'Všechna vlastní pole';
 $string['allprofilefields'] = 'Všechna pole profilu';
 $string['bulknopermission'] = 'Tento uživatelský účet nemůžete změnit';
 $string['bulksuspended'] = 'Počet pozastavených uživatelských účtů: {$a}';

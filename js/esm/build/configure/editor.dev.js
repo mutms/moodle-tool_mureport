@@ -291,7 +291,15 @@ const Editor = /* @__PURE__ */ __name(({ reportid, strings, onChanged, onClose }
     trigger.addEventListener("muform:dialog-submitted", submitted, { once: true });
     const url = new URL(config.reseturl);
     url.searchParams.set("type", type);
-    import("@moodle/lms/tool_mulib/muform/dialog").then(({ open }) => open({ url: url.toString(), title, size: "sm", action: "nothing", trigger })).then(() => trigger.removeEventListener("muform:dialog-submitted", submitted)).catch(() => trigger.removeEventListener("muform:dialog-submitted", submitted));
+    const pending = new Pending("tool_mureport/configure:dialog");
+    import("@moodle/lms/tool_mulib/muform/dialog").then(({ open }) => {
+      const closed = open({ url: url.toString(), title, size: "sm", action: "nothing", trigger });
+      pending.resolve();
+      return closed;
+    }).then(() => trigger.removeEventListener("muform:dialog-submitted", submitted)).catch(() => {
+      pending.resolve();
+      trigger.removeEventListener("muform:dialog-submitted", submitted);
+    });
   }, "reset");
   const uid = useId();
   return /* @__PURE__ */ jsxDEV("div", { className: "card mb-3 tool_mureport-configure-card", children: [
@@ -299,13 +307,13 @@ const Editor = /* @__PURE__ */ __name(({ reportid, strings, onChanged, onClose }
       /* @__PURE__ */ jsxDEV("h3", { className: "h5 mb-0", children: [
         /* @__PURE__ */ jsxDEV("i", { className: "icon fa fa-gear fa-fw", "aria-hidden": "true" }, void 0, false, {
           fileName: "public/admin/tool/mureport/js/esm/src/configure/editor.tsx",
-          lineNumber: 316,
+          lineNumber: 324,
           columnNumber: 45
         }),
         strings.configureall
       ] }, void 0, true, {
         fileName: "public/admin/tool/mureport/js/esm/src/configure/editor.tsx",
-        lineNumber: 316,
+        lineNumber: 324,
         columnNumber: 21
       }),
       onChanged && /* @__PURE__ */ jsxDEV("div", { className: "form-check form-switch mb-0 ms-auto me-3", children: [
@@ -323,18 +331,18 @@ const Editor = /* @__PURE__ */ __name(({ reportid, strings, onChanged, onClose }
           false,
           {
             fileName: "public/admin/tool/mureport/js/esm/src/configure/editor.tsx",
-            lineNumber: 319,
+            lineNumber: 327,
             columnNumber: 29
           }
         ),
         /* @__PURE__ */ jsxDEV("label", { className: "form-check-label", htmlFor: `${uid}reload`, children: strings.reloadreport }, void 0, false, {
           fileName: "public/admin/tool/mureport/js/esm/src/configure/editor.tsx",
-          lineNumber: 321,
+          lineNumber: 329,
           columnNumber: 29
         })
       ] }, void 0, true, {
         fileName: "public/admin/tool/mureport/js/esm/src/configure/editor.tsx",
-        lineNumber: 318,
+        lineNumber: 326,
         columnNumber: 25
       }),
       /* @__PURE__ */ jsxDEV(
@@ -350,24 +358,24 @@ const Editor = /* @__PURE__ */ __name(({ reportid, strings, onChanged, onClose }
         false,
         {
           fileName: "public/admin/tool/mureport/js/esm/src/configure/editor.tsx",
-          lineNumber: 324,
+          lineNumber: 332,
           columnNumber: 21
         }
       )
     ] }, void 0, true, {
       fileName: "public/admin/tool/mureport/js/esm/src/configure/editor.tsx",
-      lineNumber: 315,
+      lineNumber: 323,
       columnNumber: 17
     }),
     /* @__PURE__ */ jsxDEV("div", { className: "card-body", children: [
       error && /* @__PURE__ */ jsxDEV("div", { className: "alert alert-danger", role: "alert", children: error }, void 0, false, {
         fileName: "public/admin/tool/mureport/js/esm/src/configure/editor.tsx",
-        lineNumber: 329,
+        lineNumber: 337,
         columnNumber: 27
       }),
       !config && !error && /* @__PURE__ */ jsxDEV("div", { className: "text-muted", children: strings.loading }, void 0, false, {
         fileName: "public/admin/tool/mureport/js/esm/src/configure/editor.tsx",
-        lineNumber: 330,
+        lineNumber: 338,
         columnNumber: 39
       }),
       config && /* @__PURE__ */ jsxDEV(Fragment, { children: [
@@ -382,7 +390,7 @@ const Editor = /* @__PURE__ */ __name(({ reportid, strings, onChanged, onClose }
             onReset: (trigger) => reset("setting", strings.report_resetsetting, trigger),
             children: /* @__PURE__ */ jsxDEV(Settings, { settings: config.settings, strings, onChange: change }, void 0, false, {
               fileName: "public/admin/tool/mureport/js/esm/src/configure/editor.tsx",
-              lineNumber: 337,
+              lineNumber: 345,
               columnNumber: 29
             })
           },
@@ -390,7 +398,7 @@ const Editor = /* @__PURE__ */ __name(({ reportid, strings, onChanged, onClose }
           false,
           {
             fileName: "public/admin/tool/mureport/js/esm/src/configure/editor.tsx",
-            lineNumber: 333,
+            lineNumber: 341,
             columnNumber: 25
           }
         ),
@@ -415,7 +423,7 @@ const Editor = /* @__PURE__ */ __name(({ reportid, strings, onChanged, onClose }
               false,
               {
                 fileName: "public/admin/tool/mureport/js/esm/src/configure/editor.tsx",
-                lineNumber: 342,
+                lineNumber: 350,
                 columnNumber: 29
               }
             )
@@ -424,7 +432,7 @@ const Editor = /* @__PURE__ */ __name(({ reportid, strings, onChanged, onClose }
           false,
           {
             fileName: "public/admin/tool/mureport/js/esm/src/configure/editor.tsx",
-            lineNumber: 339,
+            lineNumber: 347,
             columnNumber: 25
           }
         ),
@@ -449,7 +457,7 @@ const Editor = /* @__PURE__ */ __name(({ reportid, strings, onChanged, onClose }
               false,
               {
                 fileName: "public/admin/tool/mureport/js/esm/src/configure/editor.tsx",
-                lineNumber: 348,
+                lineNumber: 356,
                 columnNumber: 29
               }
             )
@@ -458,23 +466,23 @@ const Editor = /* @__PURE__ */ __name(({ reportid, strings, onChanged, onClose }
           false,
           {
             fileName: "public/admin/tool/mureport/js/esm/src/configure/editor.tsx",
-            lineNumber: 345,
+            lineNumber: 353,
             columnNumber: 25
           }
         )
       ] }, void 0, true, {
         fileName: "public/admin/tool/mureport/js/esm/src/configure/editor.tsx",
-        lineNumber: 332,
+        lineNumber: 340,
         columnNumber: 21
       })
     ] }, void 0, true, {
       fileName: "public/admin/tool/mureport/js/esm/src/configure/editor.tsx",
-      lineNumber: 328,
+      lineNumber: 336,
       columnNumber: 13
     })
   ] }, void 0, true, {
     fileName: "public/admin/tool/mureport/js/esm/src/configure/editor.tsx",
-    lineNumber: 313,
+    lineNumber: 321,
     columnNumber: 9
   });
 }, "Editor");

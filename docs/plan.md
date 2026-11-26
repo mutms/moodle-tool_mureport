@@ -31,16 +31,14 @@ Stages 3 to 6 are grouped by topic, their order is not decided yet.
    - constraint helpers (built: records, contexts, field and context restrictions failing closed), constraint
      classes extracted from muprog reports later, `is_always_empty()` (built);
    - row context capability restrictions, user privacy for email and identity fields;
-   - custom field columns (program, allocation) with group placeholders like `auser:allprofilefields`, dynamic
-     columns from constraints as report placeholders;
+   - custom field columns and filters (built: program, allocation, certification, assignment and cohort fields of
+     their own areas, `allcustomfields` placeholders), dynamic columns from constraints as report placeholders;
    - saved filter revision checks, advanced filter modes in the Filters tab, picker filters and date panels
      (built), user filters through the tool_mulib user picker family;
    - column width type hints, table density from code;
-   - program and certification datasources, all MuTMS system reports converted (slice 2: all muprog system
-     reports built with program, allocation and request entities in muprog, mucertify next; muprog keeps its old
-     reportbuilder entities until mucertify stops using them; old reportbuilder system reports and datasources
-     are removed with an upgrade step deleting their `reportbuilder_report` rows), generic access tests over all
-     report classes;
+   - program and certification datasources, generic access tests over all report classes (built: all MuTMS
+     system reports converted, old reportbuilder system reports removed with upgrade steps deleting their
+     `reportbuilder_report` rows);
 3. **Custom reports and overlays** – editor, overlays with single item operations, audiences, export settings,
    report custom fields and export header, Display preferences (density), generic view page with page setup
    hooks, unrestricted datasource warnings.
@@ -120,7 +118,8 @@ formatter options and `requires()`, constraint classes, JSON contract of routes 
 
 - Built: dynamic items named `prefix:item` (`profilefield:shortname`) defined one by one, group placeholders
   (`auser:allprofilefields`) expanded at resolve time.
-- Next: other groups the same way (custom fields, program items, certification periods, grade items); overlays add
+- Built: custom fields (`customfield:shortname`, `allcustomfields`).
+- Next: other groups the same way (program items, certification periods, grade items); overlays add
   an item or the group placeholder, or remove the group and add items one by one (new items then stay out).
 - Dynamic columns from constraints are report selectors (placeholders) in the defaults, `define_columns()` expands
   them at resolve time only when the constraints are present, otherwise they produce nothing; the inspector
@@ -156,8 +155,6 @@ formatter options and `requires()`, constraint classes, JSON contract of routes 
   over chip menus and the side panel). Date filters have After and Before inputs with the tool_mulib date panel and
   Today / This week / This month / This year buttons (open ended: they set After only). Next: user filters through the user picker family.
 - Bottom sheet as the phone variant of the side panel.
-- `tool_mulib\output\report_filter_bar` and `report_pager` are interim, they are removed together with all
-  core reportbuilder support once every MuTMS system report is converted.
 
 ### Datasources, custom reports, overlays
 

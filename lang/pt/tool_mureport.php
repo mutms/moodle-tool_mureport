@@ -28,6 +28,7 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+$string['allcustomfields'] = 'Todos os campos personalizados';
 $string['allprofilefields'] = 'Todos os campos do perfil';
 $string['bulknopermission'] = 'Não pode alterar esta conta de utilizador';
 $string['bulksuspended'] = 'Número de contas de utilizador suspensas: {$a}';

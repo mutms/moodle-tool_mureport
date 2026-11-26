@@ -284,13 +284,21 @@ const View = /* @__PURE__ */ __name((props) => {
       }
     }, "submitted");
     trigger.addEventListener("muform:dialog-submitted", submitted, { once: true });
-    import("@moodle/lms/tool_mulib/muform/dialog").then(({ open }) => open({
-      url: action.url,
-      title: action.title,
-      size: action.dialog ?? "lg",
-      action: "nothing",
-      trigger
-    })).then(() => trigger.removeEventListener("muform:dialog-submitted", submitted)).catch(() => trigger.removeEventListener("muform:dialog-submitted", submitted));
+    const pending = new Pending("tool_mureport/report:dialog");
+    import("@moodle/lms/tool_mulib/muform/dialog").then(({ open }) => {
+      const closed = open({
+        url: action.url,
+        title: action.title,
+        size: action.dialog ?? "lg",
+        action: "nothing",
+        trigger
+      });
+      pending.resolve();
+      return closed;
+    }).then(() => trigger.removeEventListener("muform:dialog-submitted", submitted)).catch(() => {
+      pending.resolve();
+      trigger.removeEventListener("muform:dialog-submitted", submitted);
+    });
   }, [refreshRow]);
   const reloadStructure = useCallback(() => {
     post("report/structure", { reportid, constraints }).then((data) => {
@@ -359,7 +367,7 @@ const View = /* @__PURE__ */ __name((props) => {
   return /* @__PURE__ */ jsxDEV(PickerContext.Provider, { value: openPicker, children: /* @__PURE__ */ jsxDEV("div", { className: "tool_mureport-view", children: [
     /* @__PURE__ */ jsxDEV(ConfigureSlot, { configuring, reportid, strings, onChanged: reloadStructure }, void 0, false, {
       fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-      lineNumber: 488,
+      lineNumber: 496,
       columnNumber: 13
     }),
     /* @__PURE__ */ jsxDEV(
@@ -384,14 +392,14 @@ const View = /* @__PURE__ */ __name((props) => {
       false,
       {
         fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-        lineNumber: 489,
+        lineNumber: 497,
         columnNumber: 13
       }
     ),
     /* @__PURE__ */ jsxDEV("div", { className: "d-flex align-items-center gap-2 mb-2 tool_mureport-count", "data-count": answer?.count, children: [
       /* @__PURE__ */ jsxDEV("div", { className: "tool_mureport-muted small", "aria-live": "polite", children: countText }, void 0, false, {
         fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-        lineNumber: 499,
+        lineNumber: 507,
         columnNumber: 17
       }),
       bulk.action ? /* @__PURE__ */ jsxDEV(
@@ -412,21 +420,21 @@ const View = /* @__PURE__ */ __name((props) => {
         false,
         {
           fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-          lineNumber: 503,
+          lineNumber: 511,
           columnNumber: 21
         }
       ) : /* @__PURE__ */ jsxDEV(BulkMenu, { actions: structure.bulkactions, strings, onPick: bulk.start }, void 0, false, {
         fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-        lineNumber: 510,
+        lineNumber: 518,
         columnNumber: 21
       }),
       loading && /* @__PURE__ */ jsxDEV("div", { className: "spinner-border spinner-border-sm text-secondary", role: "status", children: /* @__PURE__ */ jsxDEV("span", { className: "visually-hidden", children: strings.loading }, void 0, false, {
         fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-        lineNumber: 513,
+        lineNumber: 521,
         columnNumber: 21
       }) }, void 0, false, {
         fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-        lineNumber: 512,
+        lineNumber: 520,
         columnNumber: 29
       }),
       /* @__PURE__ */ jsxDEV("div", { className: "ms-auto", children: saved && /* @__PURE__ */ jsxDEV(
@@ -441,28 +449,28 @@ const View = /* @__PURE__ */ __name((props) => {
         false,
         {
           fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-          lineNumber: 516,
+          lineNumber: 524,
           columnNumber: 25
         }
       ) }, void 0, false, {
         fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-        lineNumber: 514,
+        lineNumber: 522,
         columnNumber: 17
       })
     ] }, void 0, true, {
       fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-      lineNumber: 498,
+      lineNumber: 506,
       columnNumber: 13
     }),
     /* @__PURE__ */ jsxDEV("div", { className: "card tool_mureport-card", children: [
       /* @__PURE__ */ jsxDEV(RowsErrorAlert, { error, dberror, strings, onSql: () => setSqlOpen(true) }, void 0, false, {
         fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-        lineNumber: 522,
+        lineNumber: 530,
         columnNumber: 17
       }),
       exportError && /* @__PURE__ */ jsxDEV("div", { className: "alert alert-danger m-2", role: "alert", children: strings.exporterror }, void 0, false, {
         fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-        lineNumber: 523,
+        lineNumber: 531,
         columnNumber: 33
       }),
       answer && /* @__PURE__ */ jsxDEV("div", { className: loading ? "tool_mureport-loading" : "", children: /* @__PURE__ */ jsxDEV(
@@ -495,12 +503,12 @@ const View = /* @__PURE__ */ __name((props) => {
         false,
         {
           fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-          lineNumber: 526,
+          lineNumber: 534,
           columnNumber: 25
         }
       ) }, void 0, false, {
         fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-        lineNumber: 525,
+        lineNumber: 533,
         columnNumber: 21
       }),
       hasFooter(answer, tools) && answer && /* @__PURE__ */ jsxDEV(
@@ -522,18 +530,18 @@ const View = /* @__PURE__ */ __name((props) => {
         false,
         {
           fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-          lineNumber: 542,
+          lineNumber: 550,
           columnNumber: 21
         }
       )
     ] }, void 0, true, {
       fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-      lineNumber: 521,
+      lineNumber: 529,
       columnNumber: 13
     }),
     sqlOpen && /* @__PURE__ */ jsxDEV(DebugSql, { load: loadSql, dberror, strings, onClose: () => setSqlOpen(false) }, void 0, false, {
       fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-      lineNumber: 549,
+      lineNumber: 557,
       columnNumber: 25
     }),
     panel && saved && /* @__PURE__ */ jsxDEV(
@@ -563,7 +571,7 @@ const View = /* @__PURE__ */ __name((props) => {
             false,
             {
               fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-              lineNumber: 557,
+              lineNumber: 565,
               columnNumber: 29
             }
           )
@@ -598,7 +606,7 @@ const View = /* @__PURE__ */ __name((props) => {
             false,
             {
               fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-              lineNumber: 567,
+              lineNumber: 575,
               columnNumber: 29
             }
           )
@@ -618,7 +626,7 @@ const View = /* @__PURE__ */ __name((props) => {
             false,
             {
               fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-              lineNumber: 585,
+              lineNumber: 593,
               columnNumber: 29
             }
           )
@@ -628,17 +636,17 @@ const View = /* @__PURE__ */ __name((props) => {
       false,
       {
         fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-        lineNumber: 551,
+        lineNumber: 559,
         columnNumber: 17
       }
     )
   ] }, void 0, true, {
     fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-    lineNumber: 487,
+    lineNumber: 495,
     columnNumber: 9
   }) }, void 0, false, {
     fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-    lineNumber: 486,
+    lineNumber: 494,
     columnNumber: 9
   });
 }, "View");

@@ -24,6 +24,7 @@
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+$string['allcustomfields'] = 'All custom fields';
 $string['allprofilefields'] = 'All profile fields';
 $string['bulknopermission'] = 'You cannot change this user account';
 $string['bulksuspended'] = '{$a} user accounts suspended';

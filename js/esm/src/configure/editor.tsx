@@ -301,10 +301,18 @@ const Editor = ({reportid, strings, onChanged, onClose}: EditorProps): ReactNode
         trigger.addEventListener('muform:dialog-submitted', submitted, {once: true});
         const url = new URL(config.reseturl);
         url.searchParams.set('type', type);
+        const pending = new Pending('tool_mureport/configure:dialog');
         import('@moodle/lms/tool_mulib/muform/dialog')
-            .then(({open}) => open({url: url.toString(), title, size: 'sm', action: 'nothing', trigger}))
+            .then(({open}) => {
+                const closed = open({url: url.toString(), title, size: 'sm', action: 'nothing', trigger});
+                pending.resolve();
+                return closed;
+            })
             .then(() => trigger.removeEventListener('muform:dialog-submitted', submitted))
-            .catch(() => trigger.removeEventListener('muform:dialog-submitted', submitted));
+            .catch(() => {
+                pending.resolve();
+                trigger.removeEventListener('muform:dialog-submitted', submitted);
+            });
     };
 
     const uid = useId();

@@ -394,16 +394,24 @@ const View = (props: ViewProps): ReactNode => {
             }
         };
         trigger.addEventListener('muform:dialog-submitted', submitted, {once: true});
+        const pending = new Pending('tool_mureport/report:dialog');
         import('@moodle/lms/tool_mulib/muform/dialog')
-            .then(({open}) => open({
-                url: action.url,
-                title: action.title,
-                size: (action.dialog ?? 'lg') as 'sm' | 'lg' | 'xl',
-                action: 'nothing',
-                trigger,
-            }))
+            .then(({open}) => {
+                const closed = open({
+                    url: action.url,
+                    title: action.title,
+                    size: (action.dialog ?? 'lg') as 'sm' | 'lg' | 'xl',
+                    action: 'nothing',
+                    trigger,
+                });
+                pending.resolve();
+                return closed;
+            })
             .then(() => trigger.removeEventListener('muform:dialog-submitted', submitted))
-            .catch(() => trigger.removeEventListener('muform:dialog-submitted', submitted));
+            .catch(() => {
+                pending.resolve();
+                trigger.removeEventListener('muform:dialog-submitted', submitted);
+            });
     }, [refreshRow]);
 
 
