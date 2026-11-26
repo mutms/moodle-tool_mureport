@@ -12,6 +12,7 @@ Feature: Configure system reports
   Scenario: Configure columns, filters and settings on the configuration page
     Given I log in as "admin"
     When I navigate to "Reports > Advanced report builder > System reports" in site administration
+    And I search the mureport for "Users test report"
     Then I should see "Users test report" in the ".tool_mureport-table" "css_element"
     When I click on "Configure" action in the "Users test report" mureport row
     Then I should see "Configure Users test report"
@@ -168,6 +169,7 @@ Feature: Configure system reports
   Scenario: Any system report is shown by the Behat fixture page
     Given I log in as "admin"
     When I am on the "tool_mureport:reports" "tool_mureport > System report" page
+    And I search the mureport for "Users test report"
     Then the following should exist in the mureport:
       | Report            |
       | Users test report |

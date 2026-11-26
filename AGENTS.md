@@ -86,12 +86,14 @@ tool_muprog\mureport\
 - Row actions live in actions columns (`column::TYPE_ACTIONS`, `create_actions_column()`, `add_action()`), an ordinary
   selector, so overlays remove, move or add them. Entities offer column `actions` with everything the callbacks need in
   the column fields, so it works for any entity of the report (learner and allocator users, rows without the joined
-  record get no actions); reports add actions and fields to entity actions columns or drop some (`remove_actions()`) in
+  record get no actions); reports add actions and fields to entity actions columns or drop some (`remove_actions()`, `remove_all_actions()` when replacing them all, also actions the viewer is not
+  allowed to use) in
   their `define_columns()`, or define own actions columns there. Actions columns are not sortable or exported, the
   header title is for screen readers only unless the `showtitle` flag is set (several actions columns in one report).
   Actions define only the UI (`set_available()`, `set_url()`, `set_allowed()`, fields come from the column); scripts
-  live in `action/<entity>/<action>.php` of the plugin owning the UI and answer `['changed' => 'rows']` or `['changed'
-  => 'page']` through the muform handler.
+  live in `action/<entity>/<action>.php` of the plugin owning the UI and answer `['changed' => 'rows']`, `['changed'
+  => 'page']` or `['changed' => 'reload']` (the whole browser page, when page content outside the report changes)
+  through the muform handler.
 - Formatters (no "renderers"): `display(cell)` HTML for screen and `export(cell): export_value` for all files
   (spreadsheets, CSV, HTML, PDF), export defaults to the column type value (`export_value::from_cell()`).
   Columns pick one by stable id (`add_formatter($id, display closure, ?export closure)`,

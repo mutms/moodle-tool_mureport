@@ -17,7 +17,8 @@
  * Report view: filter row, count, table and pager, rows loaded through tool_mureport report routes.
  *
  * Actions with dialogs open muform dialogs, their scripts answer {changed: 'rows'} to refresh the row
- * the action started from, or {changed: 'page'} to reload the page of rows and the count. A refreshed row
+ * the action started from, {changed: 'page'} to reload the page of rows and the count, or {changed: 'reload'}
+ * to reload the whole browser page when the action changes page content outside of the report. A refreshed row
  * that does not match the report any more reloads the page.
  *
  * @module     tool_mureport/report/view
@@ -83,7 +84,7 @@ interface OptionsAnswer {
 
 /** Changes reported by action scripts. */
 interface ActionResult {
-    changed?: 'rows' | 'page';
+    changed?: 'rows' | 'page' | 'reload';
 }
 
 /**
@@ -386,6 +387,8 @@ const View = (props: ViewProps): ReactNode => {
             const result = ((event as CustomEvent<{data: unknown}>).detail?.data ?? {}) as ActionResult;
             if (result.changed === 'rows') {
                 refreshRow(row).catch(() => undefined);
+            } else if (result.changed === 'reload') {
+                window.location.reload();
             } else {
                 setReload((value) => value + 1);
             }

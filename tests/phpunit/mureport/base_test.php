@@ -128,6 +128,26 @@ final class base_test extends \advanced_testcase {
         }
     }
 
+    public function test_column_actions(): void {
+        $column = new column('auser', 'actions', 'Actions', column::TYPE_ACTIONS);
+        $column->add_action(new \tool_mureport\mureport\action('edit', 'Edit'));
+        $column->add_action(new \tool_mureport\mureport\action('delete', 'Delete'))->set_allowed(false);
+        $this->assertSame(['edit'], array_keys($column->get_actions()));
+
+        $column->remove_actions(['edit']);
+        $this->assertSame([], array_keys($column->get_actions()));
+        try {
+            $column->add_action(new \tool_mureport\mureport\action('delete', 'Remove'));
+            $this->fail('Exception expected');
+        } catch (\core\exception\coding_exception $ex) {
+            $this->assertStringContainsString('Duplicate action: delete', $ex->getMessage());
+        }
+
+        $this->assertSame($column, $column->remove_all_actions());
+        $column->add_action(new \tool_mureport\mureport\action('delete', 'Remove'));
+        $this->assertSame(['delete'], array_keys($column->get_actions()));
+    }
+
     public function test_join(): void {
         $join = new join('auser', 'tenant.id = auser.tenantid');
         $this->assertSame('auser', $join->parentalias);

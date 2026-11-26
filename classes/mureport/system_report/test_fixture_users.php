@@ -136,23 +136,7 @@ final class test_fixture_users extends system_report {
      */
     private function define_fullname_columns(): array {
         $columns = parent::define_columns('auser:fullname');
-        $fullname = $columns['auser:fullname'];
-        $picturelink = $fullname->get_formatters()['picturelink'];
-        $fullname
-            ->add_field('suspendedflag', 'auser.suspended')
-            ->add_field('confirmedflag', 'auser.confirmed')
-            ->add_formatter('picturelinkstatus', function (cell $cell) use ($picturelink): string {
-                $fields = $cell->get_fields();
-                $html = $picturelink->display($cell);
-                if ($fields->suspendedflag) {
-                    $html .= ' <span class="badge text-bg-warning ms-1">' . get_string('suspended', 'auth') . '</span>';
-                }
-                if (!$fields->confirmedflag) {
-                    $html .= ' <span class="badge text-bg-danger ms-1">' . get_string('confirmationpending', 'admin') . '</span>';
-                }
-                return $html;
-            }, fn(cell $cell) => $picturelink->export($cell))
-            ->set_default_formatter('picturelinkstatus');
+        $columns['auser:fullname']->set_default_formatter('picturelinkstatus');
         return $columns;
     }
 

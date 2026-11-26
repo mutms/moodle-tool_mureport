@@ -187,6 +187,16 @@ final class column {
     }
 
     /**
+     * Remove all actions, including actions not allowed for the current user, for reports that replace entity actions.
+     *
+     * @return self
+     */
+    public function remove_all_actions(): self {
+        $this->actions = [];
+        return $this;
+    }
+
+    /**
      * Returns row actions allowed for the current user.
      *
      * @return action[] name => action

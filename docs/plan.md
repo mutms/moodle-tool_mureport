@@ -181,6 +181,11 @@ formatter options and `requires()`, constraint classes, JSON contract of routes 
   configuration, privacy state and code access shown in the editor, highlight of the edited column in the
   table. Tenant variants are separate report records, audience layers (if needed) get their own table;
   security only tightens.
+- Formatter choice in the configuration editor (column details panel), next after removing Moodle report builder
+  leftovers from MuTMS plugins: the column entry of the overlay stores `formatter: id`, a choice the column does
+  not have any more falls back to the column default (as unknown sorts do); formatters get translatable names
+  (users full name: Name, Linked name, Picture and name, Picture, name and status), exports use the export of the
+  chosen formatter. Built together with formatter options below, one overlay format and one editor panel.
 - Column formatter options in the configuration editor (column details panel): formatters declare their options
   with types and defaults (date format of timestamps, decimal places, enumeration display, text length),
   columns may narrow or fix them; stored in the column entry of the overlay as `format: {name: value}`, cleaned

@@ -419,6 +419,19 @@ class user extends entity {
                 $picture = $OUTPUT->user_picture($fields, ['link' => false, 'alttext' => false]);
                 return \html_writer::link($url, $picture . clean_string(fullname($fields, $viewfullnames)));
             }, $link)
+            ->add_field('suspendedflag', "$alias.suspended")
+            ->add_field('confirmedflag', "$alias.confirmed")
+            ->add_formatter('picturelinkstatus', function (cell $cell) use ($column): string {
+                $fields = $cell->get_fields();
+                $html = $column->get_formatters()['picturelink']->display($cell);
+                if ($fields->suspendedflag) {
+                    $html .= ' <span class="badge text-bg-warning ms-1">' . get_string('suspended', 'auth') . '</span>';
+                }
+                if (!$fields->confirmedflag) {
+                    $html .= ' <span class="badge text-bg-danger ms-1">' . get_string('confirmationpending', 'admin') . '</span>';
+                }
+                return $html;
+            }, $link)
             ->set_default_formatter('fullname');
         return $column;
     }

@@ -226,6 +226,57 @@ class behat_tool_mureport extends behat_base {
     }
 
     /**
+     * Checks an action is offered in the row actions menu.
+     *
+     * @Then the :action action should exist in the :row mureport row
+     * @param string $action action title
+     * @param string $row text in the row
+     */
+    public function mureport_row_action_should_exist(string $action, string $row): void {
+        if (!$this->has_mureport_row_action($action, $row)) {
+            $message = 'Action "' . $action . '" not found in the "' . $row . '" mureport row';
+            throw new ExpectationException($message, $this->getSession());
+        }
+    }
+
+    /**
+     * Checks an action is not offered in the row actions menu.
+     *
+     * @Then the :action action should not exist in the :row mureport row
+     * @param string $action action title
+     * @param string $row text in the row
+     */
+    public function mureport_row_action_should_not_exist(string $action, string $row): void {
+        if ($this->has_mureport_row_action($action, $row)) {
+            $message = 'Action "' . $action . '" found in the "' . $row . '" mureport row';
+            throw new ExpectationException($message, $this->getSession());
+        }
+    }
+
+    /**
+     * Is the action in the row actions menus? Menus are closed again.
+     *
+     * @param string $action action title
+     * @param string $row text in the row
+     * @return bool
+     */
+    private function has_mureport_row_action(string $action, string $row): bool {
+        $tr = $this->find_row($row);
+        foreach ($tr->findAll('css', 'td.tool_mureport-actions button[aria-haspopup]') as $button) {
+            $button->click();
+            $this->wait_for_pending_js();
+            $this->find_visible('.tool_mureport-menu');
+            $item = $this->find_by_text($this->find_all('css', '.tool_mureport-menu .dropdown-item'), $action);
+            $button->click();
+            $this->wait_for_pending_js();
+            if ($item) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * Applies saved filters by name, "Preset filters" applies the report preset filters.
      *
      * @When I apply the :name saved mureport filters
