@@ -38,6 +38,12 @@ export interface ColumnEntry extends ConfigItem {
     customtitle: string | null;
     /** Flags that apply to the column. */
     flags: Record<string, boolean>;
+    /** Formatters administrators may choose, empty when there is no choice; titles are HTML. */
+    formatters: {id: string; title: string}[];
+    /** Chosen formatter, null means the column default. */
+    formatter: string | null;
+    /** Default formatter of the column, null when there is no choice. */
+    defaultformatter: string | null;
 }
 
 /** Filter that is offered or may be offered. */

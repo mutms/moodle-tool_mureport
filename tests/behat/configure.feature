@@ -62,6 +62,28 @@ Feature: Configure system reports
     And I should not see "City/town" in the ".tool_mureport-table thead" "css_element"
     And "Actions" "button" should exist in the "Petr Novak" "table_row"
 
+  Scenario: Choose how a column is displayed
+    Given the following "users" exist:
+      | username | firstname | lastname | suspended |
+      | user1    | Adam      | Abel     | 1         |
+    And I log in as "admin"
+    When I am on the "tool_mureport:test_fixture_users" "tool_mureport > System report" page
+    And I remove the "Suspended" mureport filter
+    Then I should see "Suspended" in the "Adam Abel" "table_row"
+    When I navigate to "Reports > Advanced report builder > System reports" in site administration
+    And I search the mureport for "Users test report"
+    And I click on "Configure" action in the "Users test report" mureport row
+    And I click on "Full name" "button" in the ".tool_mureport-configure-tabs" "css_element"
+    Then the field "Display" matches value "Default (Picture, name and status)"
+    When I set the field "Display" to "Name"
+    And I click on "Suspended" "button" in the ".tool_mureport-configure-tabs" "css_element"
+    And I click on "Full name" "button" in the ".tool_mureport-configure-tabs" "css_element"
+    Then the field "Display" matches value "Name"
+    When I am on the "tool_mureport:test_fixture_users" "tool_mureport > System report" page
+    Then I should see "Adam Abel" in the ".tool_mureport-table" "css_element"
+    And I should not see "Suspended" in the "Adam Abel" "table_row"
+    And "Adam Abel" "link" should not exist in the ".tool_mureport-table" "css_element"
+
   Scenario: Configure report from the report page
     Given the following "users" exist:
       | username | firstname | lastname | email            | city   |

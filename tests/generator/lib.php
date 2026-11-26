@@ -45,7 +45,7 @@ final class tool_mureport_generator extends component_generator_base {
     /**
      * Append column to configured list of system report, the first column replaces code defaults.
      *
-     * @param array|stdClass $record report, selector, optional checkcolumn, checkcell and title
+     * @param array|stdClass $record report, selector, optional checkcolumn, checkcell, title and formatter
      * @return array stored entry
      */
     public function create_report_column(array|stdClass $record): array {
@@ -102,6 +102,9 @@ final class tool_mureport_generator extends component_generator_base {
             $entry[$flag] = ($value === '') ? $default : (bool)$value;
         }
         $entry['title'] = overlay::clean_title($record['title'] ?? null);
+        if ($type === overlay::TYPE_COLUMN) {
+            $entry['formatter'] = overlay::clean_formatter($record['formatter'] ?? null);
+        }
         if ($type === overlay::TYPE_FILTER) {
             $entry['preset'] = !empty($record['preset']);
             $value = ($record['presetvalue'] ?? '') === '' ? null : json_decode($record['presetvalue'], true);

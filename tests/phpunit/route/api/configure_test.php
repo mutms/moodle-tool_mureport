@@ -147,55 +147,70 @@ final class configure_test extends route_testcase {
             'values' => ['title' => 'Work {$a->title}', 'checkcell' => false, 'showtitle' => true]]);
         $this->assertSame('Work {$a->title}', $payload['columns']['entries'][0]['customtitle']);
         $this->assertSame(['checkcolumn' => true, 'checkcell' => false], $payload['columns']['entries'][0]['flags']);
+        $this->assertSame([], $payload['columns']['entries'][0]['formatters']);
 
-        $payload = $this->post('/configure/remove', $body + ['revision' => 4, 'type' => 'column', 'selector' => 'auser:suspended']);
+        $fullname = fn(array $payload): array => current(array_filter(
+            $payload['columns']['entries'],
+            fn(array $entry): bool => $entry['selector'] === 'auser:fullname'
+        ));
+        $this->assertSame(['fullname', 'link', 'picturelink', 'picturelinkstatus'], array_column($fullname($payload)['formatters'], 'id'));
+        $this->assertSame('picturelinkstatus', $fullname($payload)['defaultformatter']);
+        $this->assertNull($fullname($payload)['formatter']);
+        $payload = $this->post('/configure/entry', $body + ['revision' => 4, 'type' => 'column', 'selector' => 'auser:fullname',
+            'values' => ['formatter' => 'link']]);
+        $this->assertSame('link', $fullname($payload)['formatter']);
+        $payload = $this->post('/configure/entry', $body + ['revision' => 5, 'type' => 'column', 'selector' => 'auser:fullname',
+            'values' => ['formatter' => 'unknown']]);
+        $this->assertNull($fullname($payload)['formatter']);
+
+        $payload = $this->post('/configure/remove', $body + ['revision' => 6, 'type' => 'column', 'selector' => 'auser:suspended']);
         $this->assertNotContains('auser:suspended', array_column($payload['columns']['entries'], 'selector'));
 
-        $payload = $this->post('/configure/add', $body + ['revision' => 5, 'type' => 'filter', 'selector' => 'auser:lang']);
+        $payload = $this->post('/configure/add', $body + ['revision' => 7, 'type' => 'filter', 'selector' => 'auser:lang']);
         $this->assertTrue($this->get_filter($payload, 'auser:lang')['offered']);
-        $payload = $this->post('/configure/entry', $body + ['revision' => 6, 'type' => 'filter', 'selector' => 'auser:confirmed',
+        $payload = $this->post('/configure/entry', $body + ['revision' => 8, 'type' => 'filter', 'selector' => 'auser:confirmed',
             'values' => ['preset' => true, 'presetvalue' => ['value' => 1], 'checkfilter' => false]]);
         $confirmed = $this->get_filter($payload, 'auser:confirmed');
         $this->assertTrue($confirmed['preset']);
         $this->assertSame(['value' => 1], $confirmed['presetvalue']);
         $this->assertSame(['checkfilter' => false], $confirmed['flags']);
-        $payload = $this->post('/configure/entry', $body + ['revision' => 7, 'type' => 'filter', 'selector' => 'auser:confirmed',
+        $payload = $this->post('/configure/entry', $body + ['revision' => 9, 'type' => 'filter', 'selector' => 'auser:confirmed',
             'values' => ['presetvalue' => ['value' => 'broken']]]);
         $this->assertNull($this->get_filter($payload, 'auser:confirmed')['presetvalue']);
 
         $settings = ['configured' => true, 'export' => false, 'exportdefault' => true, 'multisearch' => null, 'multisearchlabel' => null,
             'multisearchlabeldefault' => 'Search users'];
-        $payload = $this->post('/configure/setting', $body + ['revision' => 8, 'name' => 'export', 'value' => false]);
+        $payload = $this->post('/configure/setting', $body + ['revision' => 10, 'name' => 'export', 'value' => false]);
         $this->assertSame($settings, $payload['settings']);
-        $payload = $this->post('/configure/setting', $body + ['revision' => 9, 'name' => 'export']);
+        $payload = $this->post('/configure/setting', $body + ['revision' => 11, 'name' => 'export']);
         $this->assertSame(['configured' => false, 'export' => null] + $settings, $payload['settings']);
-        $this->post('/configure/setting', $body + ['revision' => 10, 'name' => 'other', 'value' => true], 400);
+        $this->post('/configure/setting', $body + ['revision' => 12, 'name' => 'other', 'value' => true], 400);
 
-        $payload = $this->post('/configure/remove', $body + ['revision' => 5, 'type' => 'filter', 'selector' => 'auser:lang']);
+        $payload = $this->post('/configure/remove', $body + ['revision' => 7, 'type' => 'filter', 'selector' => 'auser:lang']);
         $this->assertSame(get_string('error_reportchanged', 'tool_mureport'), $payload['error']);
-        $this->assertSame(10, $payload['revision']);
+        $this->assertSame(12, $payload['revision']);
         $this->assertTrue($this->get_filter($payload, 'auser:lang')['offered']);
 
         $report = test_fixture_users::make_instance();
         $this->assertSame(['auser:confirmed' => null, 'auser:suspended' => ['value' => 0]], $report->get_preset_filters());
 
-        $payload = $this->post('/configure/entry', $body + ['revision' => 10, 'type' => 'filter', 'selector' => 'auser:city',
+        $payload = $this->post('/configure/entry', $body + ['revision' => 12, 'type' => 'filter', 'selector' => 'auser:city',
             'values' => ['multisearch' => true]]);
         $this->assertTrue($this->get_filter($payload, 'auser:city')['flags']['multisearch']);
-        $payload = $this->post('/configure/setting', $body + ['revision' => 11, 'name' => 'multisearchlabel', 'text' => ' Find people ']);
+        $payload = $this->post('/configure/setting', $body + ['revision' => 13, 'name' => 'multisearchlabel', 'text' => ' Find people ']);
         $this->assertSame('Find people', $payload['settings']['multisearchlabel']);
-        $payload = $this->post('/configure/setting', $body + ['revision' => 12, 'name' => 'multisearch', 'value' => false]);
+        $payload = $this->post('/configure/setting', $body + ['revision' => 14, 'name' => 'multisearch', 'value' => false]);
         $this->assertFalse($payload['settings']['multisearch']);
 
         $report = test_fixture_users::make_instance();
         $this->assertSame([], $report->get_multisearch_filters());
         $this->assertNull($report->export_structure()['multisearch']);
-        $this->post('/configure/setting', $body + ['revision' => 13, 'name' => 'multisearch']);
+        $this->post('/configure/setting', $body + ['revision' => 15, 'name' => 'multisearch']);
         $report = test_fixture_users::make_instance();
         $expected = ['auser:fullname', 'auser:username', 'auser:idnumber', 'auser:email', 'auser:id', 'auser:city'];
         $this->assertSame($expected, array_keys($report->get_multisearch_filters()));
         $this->assertSame('Find people', $report->export_structure()['multisearch']);
-        $this->post('/configure/setting', $body + ['revision' => 14, 'name' => 'multisearchlabel', 'text' => '']);
+        $this->post('/configure/setting', $body + ['revision' => 16, 'name' => 'multisearchlabel', 'text' => '']);
         $this->assertSame('Search users', test_fixture_users::make_instance()->export_structure()['multisearch']);
     }
 

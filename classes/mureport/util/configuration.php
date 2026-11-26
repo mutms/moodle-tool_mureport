@@ -69,9 +69,18 @@ final class configuration {
     private static function export_columns(system_report $inspector): array {
         $entries = [];
         foreach (overlay::get_entries($inspector, overlay::TYPE_COLUMN) as $entry) {
+            $choices = self::get_formatter_choices($inspector, $entry['selector']);
+            $formatters = [];
+            foreach ($choices as $id => $title) {
+                $formatters[] = ['id' => $id, 'title' => clean_string($title)];
+            }
             $entries[] = self::export_item($inspector, overlay::TYPE_COLUMN, $entry['selector']) + [
                 'customtitle' => $entry['title'],
                 'flags' => self::export_flags($inspector, overlay::TYPE_COLUMN, $entry),
+                'formatters' => $formatters,
+                'formatter' => isset($choices[$entry['formatter'] ?? '']) ? $entry['formatter'] : null,
+                'defaultformatter' => $choices
+                    ? self::get_selector_column($inspector, $entry['selector'])->get_default_formatter_id() : null,
             ];
         }
         $addable = [];
@@ -83,6 +92,30 @@ final class configuration {
             'entries' => $entries,
             'addable' => $addable,
         ];
+    }
+
+    /**
+     * Returns the only column of selector, null for unknown and group selectors.
+     *
+     * @param system_report $inspector
+     * @param string $selector
+     * @return column|null
+     */
+    private static function get_selector_column(system_report $inspector, string $selector): ?column {
+        $columns = $inspector->get_selector_columns($selector);
+        return (count($columns) === 1 && isset($columns[$selector])) ? $columns[$selector] : null;
+    }
+
+    /**
+     * Returns formatters administrators may choose for selector, columns of groups have no choice.
+     *
+     * @param system_report $inspector
+     * @param string $selector
+     * @return string[] id => plain text title
+     */
+    public static function get_formatter_choices(system_report $inspector, string $selector): array {
+        $column = self::get_selector_column($inspector, $selector);
+        return $column ? $column->get_formatter_choices() : [];
     }
 
     /**

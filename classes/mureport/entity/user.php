@@ -406,19 +406,19 @@ class user extends entity {
             ->add_formatter('fullname', function (cell $cell) use ($viewfullnames): string {
                 $fields = $cell->get_fields();
                 return clean_string(fullname($fields, $viewfullnames));
-            }, $text)
+            }, $text, new lang_string('formatter_fullname', 'tool_mureport'))
             ->add_formatter('link', function (cell $cell) use ($viewfullnames): string {
                 $fields = $cell->get_fields();
                 $url = new url('/user/profile.php', ['id' => $fields->id]);
                 return \html_writer::link($url, clean_string(fullname($fields, $viewfullnames)));
-            }, $link)
+            }, $link, new lang_string('formatter_link', 'tool_mureport'))
             ->add_formatter('picturelink', function (cell $cell) use ($viewfullnames): string {
                 $fields = $cell->get_fields();
                 global $OUTPUT;
                 $url = new url('/user/profile.php', ['id' => $fields->id]);
                 $picture = $OUTPUT->user_picture($fields, ['link' => false, 'alttext' => false]);
                 return \html_writer::link($url, $picture . clean_string(fullname($fields, $viewfullnames)));
-            }, $link)
+            }, $link, new lang_string('formatter_picturelink', 'tool_mureport'))
             ->add_field('suspendedflag', "$alias.suspended")
             ->add_field('confirmedflag', "$alias.confirmed")
             ->add_formatter('picturelinkstatus', function (cell $cell) use ($column): string {
@@ -431,7 +431,7 @@ class user extends entity {
                     $html .= ' <span class="badge text-bg-danger ms-1">' . get_string('confirmationpending', 'admin') . '</span>';
                 }
                 return $html;
-            }, $link)
+            }, $link, new lang_string('formatter_picturelinkstatus', 'tool_mureport'))
             ->set_default_formatter('fullname');
         return $column;
     }

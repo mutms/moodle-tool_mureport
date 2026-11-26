@@ -387,6 +387,12 @@ abstract class base {
                 if (isset($entry['title'])) {
                     $column->set_custom_title($entry['title']);
                 }
+                if (
+                    isset($entry['formatter']) && $id === $entry['selector']
+                        && isset($column->get_formatter_choices()[$entry['formatter']])
+                ) {
+                    $column->set_default_formatter($entry['formatter']);
+                }
                 if ($column->is_available() && $column->is_allowed()) {
                     $this->columns[$id] = $column;
                 } else {

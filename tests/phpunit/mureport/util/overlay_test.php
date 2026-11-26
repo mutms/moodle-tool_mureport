@@ -48,9 +48,19 @@ final class overlay_test extends \advanced_testcase {
             ['selector' => 'auser:city', 'checkcell' => 'no'],
         ]);
         $this->assertSame([
-            ['selector' => 'auser:email', 'checkcolumn' => false, 'checkcell' => true, 'showtitle' => false, 'title' => null],
-            ['selector' => 'auser:city', 'checkcolumn' => true, 'checkcell' => true, 'showtitle' => false, 'title' => null],
+            ['selector' => 'auser:email', 'checkcolumn' => false, 'checkcell' => true, 'showtitle' => false, 'title' => null,
+                'formatter' => null],
+            ['selector' => 'auser:city', 'checkcolumn' => true, 'checkcell' => true, 'showtitle' => false, 'title' => null,
+                'formatter' => null],
         ], overlay::decode($json, overlay::TYPE_COLUMN));
+        $this->assertSame(
+            ['picturelink', null, null],
+            array_column(overlay::decode(json_encode([
+                ['selector' => 'auser:fullname', 'formatter' => 'picturelink'],
+                ['selector' => 'auser:email', 'formatter' => 'Bad name'],
+                ['selector' => 'auser:city', 'formatter' => 5],
+            ]), overlay::TYPE_COLUMN), 'formatter')
+        );
         $this->assertSame(
             [['selector' => 'auser:email', 'checkfilter' => false, 'multisearch' => false, 'title' => 'HR {$a->title}',
                 'preset' => false, 'presetvalue' => null]],
@@ -106,7 +116,7 @@ final class overlay_test extends \advanced_testcase {
             array_column($entries, 'selector')
         );
         $expected = ['selector' => 'auser:email', 'checkcolumn' => false, 'checkcell' => true, 'showtitle' => false,
-            'title' => 'Work {$a->title}'];
+            'title' => 'Work {$a->title}', 'formatter' => null];
         $this->assertSame($expected, $entries[3]);
         $this->assertSame(6, (int)$DB->get_field('tool_mureport_report', 'revision', ['id' => $reportid]));
 
@@ -202,7 +212,7 @@ final class overlay_test extends \advanced_testcase {
         $generator = $this->getDataGenerator()->get_plugin_generator('tool_mureport');
         $entry = $generator->create_report_column(['report' => 'Users test report', 'selector' => 'auser:email', 'checkcell' => '0', 'title' => 'Work {$a->title}']);
         $expected = ['selector' => 'auser:email', 'checkcolumn' => true, 'checkcell' => false, 'showtitle' => false,
-            'title' => 'Work {$a->title}'];
+            'title' => 'Work {$a->title}', 'formatter' => null];
         $this->assertSame($expected, $entry);
         $generator->create_report_column(['report' => test_fixture_users::class, 'selector' => 'auser:city']);
         $generator->create_report_filter(['report' => 'Users test report', 'selector' => 'auser:city', 'checkfilter' => '0']);

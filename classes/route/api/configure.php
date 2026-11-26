@@ -278,6 +278,11 @@ class configure {
             if (array_key_exists('title', $values)) {
                 $changes['title'] = is_string($values['title']) ? $values['title'] : null;
             }
+            if ($type === overlay::TYPE_COLUMN && array_key_exists('formatter', $values)) {
+                $choices = configuration::get_formatter_choices($inspector, $selector);
+                $changes['formatter'] = is_string($values['formatter']) && isset($choices[$values['formatter']])
+                    ? $values['formatter'] : null;
+            }
             if ($type === overlay::TYPE_FILTER) {
                 $filter = configuration::get_filter($inspector, $selector);
                 if ($filter && array_key_exists('preset', $values)) {

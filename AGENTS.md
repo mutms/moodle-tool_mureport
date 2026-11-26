@@ -96,8 +96,12 @@ tool_muprog\mureport\
   through the muform handler.
 - Formatters (no "renderers"): `display(cell)` HTML for screen and `export(cell): export_value` for all files
   (spreadsheets, CSV, HTML, PDF), export defaults to the column type value (`export_value::from_cell()`).
-  Columns pick one by stable id (`add_formatter($id, display closure, ?export closure)`,
-  `set_default_formatter()`). Exports read rows in chunks by keys (`query::export_chunks()`), writers stream
+  Columns pick one by stable id (`add_formatter($id, display closure, ?export closure, ?title)`,
+  `set_default_formatter()`). Formatters with a title are offered in the column settings of the configuration editor when
+  there are at least two ("Display", stored as `formatter` in the column entry of the overlay, a choice the column does
+  not offer any more falls back to the code default); timestamps offer Date and time / Date, users full name Name, Linked
+  name, Picture and name, Picture, name and status. Titles are for formatters that make sense to switch, not for every
+  formatter. Exports read rows in chunks by keys (`query::export_chunks()`), writers stream
   and are 100% ours, no Moodle dataformat or OpenSpout.
 - Text to the browser is HTML: plain text through `clean_string()` (not `s()`); exports are plain UTF-8
   (`export_value::text()`, `text_from_html()` for HTML labels); search and filter values stay as typed.

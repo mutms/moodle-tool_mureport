@@ -631,6 +631,38 @@ final class test_fixture_users_test extends \advanced_testcase {
         $this->assertNull(\tool_mureport\mureport\system_report\reports::make_instance()->get_row_muted());
     }
 
+    public function test_formatter_choice(): void {
+        global $DB;
+        $this->setAdminUser();
+        $user = $this->getDataGenerator()->create_user(['firstname' => 'Adam', 'lastname' => 'Abel', 'suspended' => 1]);
+        $cell = function () use ($user): string {
+            $report = test_fixture_users::make_instance();
+            $rows = $report->get_query()->get_rows(new request([]), [(string)$user->id])->export_rows();
+            return $rows[0]['cells']['auser:fullname'];
+        };
+        $this->assertStringContainsString('badge', $cell());
+
+        $inspector = test_fixture_users::make_inspector();
+        $column = $inspector->get_selector_columns('auser:fullname')['auser:fullname'];
+        $this->assertSame(['fullname', 'link', 'picturelink', 'picturelinkstatus'], array_keys($column->get_formatter_choices()));
+        $this->assertSame('picturelinkstatus', $column->get_default_formatter_id());
+        $lastaccess = $inspector->get_selector_columns('auser:lastaccess')['auser:lastaccess'];
+        $this->assertSame(['datetime', 'date'], array_keys($lastaccess->get_formatter_choices()));
+        $this->assertSame([], $inspector->get_selector_columns('auser:email')['auser:email']->get_formatter_choices());
+
+        /** @var \tool_mureport_generator $generator */
+        $generator = $this->getDataGenerator()->get_plugin_generator('tool_mureport');
+        $generator->create_report_column(['report' => test_fixture_users::class, 'selector' => 'auser:fullname',
+            'formatter' => 'fullname']);
+        $this->assertSame('Adam Abel', $cell());
+
+        $reportid = (int)\tool_mureport\mureport\util\registry::get_system_report(test_fixture_users::class)->id;
+        $DB->set_field('tool_mureport_report', 'columnsjson', json_encode([
+            ['selector' => 'auser:fullname', 'formatter' => 'actions'],
+        ]), ['id' => $reportid]);
+        $this->assertStringContainsString('badge', $cell());
+    }
+
     public function test_export(): void {
         $this->setAdminUser();
 

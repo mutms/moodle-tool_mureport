@@ -237,38 +237,81 @@ const Details = /* @__PURE__ */ __name(({ entry, index, count, strings, onChange
         lineNumber: 145,
         columnNumber: 17
       }),
-      /* @__PURE__ */ jsxDEV("div", { className: "col-md-4", children: !entry.unknown && /* @__PURE__ */ jsxDEV(Fragment, { children: [
-        /* @__PURE__ */ jsxDEV("label", { className: "form-label mb-1", htmlFor: `${id}title`, children: strings.report_customtitle }, void 0, false, {
-          fileName: "public/admin/tool/mureport/js/esm/src/configure/columns.tsx",
-          lineNumber: 166,
-          columnNumber: 25
-        }),
-        /* @__PURE__ */ jsxDEV(
-          TitleInput,
-          {
-            id: `${id}title`,
-            value: entry.customtitle,
-            title: strings.report_customtitle_help,
-            onSave: (title) => update({ title })
-          },
-          void 0,
-          false,
-          {
+      /* @__PURE__ */ jsxDEV("div", { className: "col-md-4", children: [
+        !entry.unknown && /* @__PURE__ */ jsxDEV(Fragment, { children: [
+          /* @__PURE__ */ jsxDEV("label", { className: "form-label mb-1", htmlFor: `${id}title`, children: strings.report_customtitle }, void 0, false, {
             fileName: "public/admin/tool/mureport/js/esm/src/configure/columns.tsx",
-            lineNumber: 167,
+            lineNumber: 166,
             columnNumber: 25
-          }
-        ),
-        /* @__PURE__ */ jsxDEV("div", { className: "form-text", children: strings.customtitlehint }, void 0, false, {
+          }),
+          /* @__PURE__ */ jsxDEV(
+            TitleInput,
+            {
+              id: `${id}title`,
+              value: entry.customtitle,
+              title: strings.report_customtitle_help,
+              onSave: (title) => update({ title })
+            },
+            void 0,
+            false,
+            {
+              fileName: "public/admin/tool/mureport/js/esm/src/configure/columns.tsx",
+              lineNumber: 167,
+              columnNumber: 25
+            }
+          ),
+          /* @__PURE__ */ jsxDEV("div", { className: "form-text", children: strings.customtitlehint }, void 0, false, {
+            fileName: "public/admin/tool/mureport/js/esm/src/configure/columns.tsx",
+            lineNumber: 169,
+            columnNumber: 25
+          })
+        ] }, void 0, true, {
           fileName: "public/admin/tool/mureport/js/esm/src/configure/columns.tsx",
-          lineNumber: 169,
-          columnNumber: 25
+          lineNumber: 165,
+          columnNumber: 41
+        }),
+        entry.formatters.length > 0 && /* @__PURE__ */ jsxDEV(Fragment, { children: [
+          /* @__PURE__ */ jsxDEV("label", { className: "form-label mb-1 mt-3", htmlFor: `${id}formatter`, children: strings.report_formatter }, void 0, false, {
+            fileName: "public/admin/tool/mureport/js/esm/src/configure/columns.tsx",
+            lineNumber: 172,
+            columnNumber: 25
+          }),
+          /* @__PURE__ */ jsxDEV(
+            "select",
+            {
+              className: "form-select form-select-sm",
+              id: `${id}formatter`,
+              value: entry.formatter ?? "",
+              onChange: (event) => update({ formatter: event.target.value === "" ? null : event.target.value }),
+              children: [
+                /* @__PURE__ */ jsxDEV("option", { value: "", children: strings.report_settingdefault.replace("{$a}", plainText(
+                  entry.formatters.find((formatter) => formatter.id === entry.defaultformatter)?.title ?? ""
+                )) }, void 0, false, {
+                  fileName: "public/admin/tool/mureport/js/esm/src/configure/columns.tsx",
+                  lineNumber: 175,
+                  columnNumber: 29
+                }),
+                entry.formatters.map((formatter) => /* @__PURE__ */ jsxDEV("option", { value: formatter.id, children: plainText(formatter.title) }, formatter.id, false, {
+                  fileName: "public/admin/tool/mureport/js/esm/src/configure/columns.tsx",
+                  lineNumber: 179,
+                  columnNumber: 33
+                }))
+              ]
+            },
+            void 0,
+            true,
+            {
+              fileName: "public/admin/tool/mureport/js/esm/src/configure/columns.tsx",
+              lineNumber: 173,
+              columnNumber: 25
+            }
+          )
+        ] }, void 0, true, {
+          fileName: "public/admin/tool/mureport/js/esm/src/configure/columns.tsx",
+          lineNumber: 171,
+          columnNumber: 54
         })
       ] }, void 0, true, {
-        fileName: "public/admin/tool/mureport/js/esm/src/configure/columns.tsx",
-        lineNumber: 165,
-        columnNumber: 41
-      }) }, void 0, false, {
         fileName: "public/admin/tool/mureport/js/esm/src/configure/columns.tsx",
         lineNumber: 164,
         columnNumber: 17
@@ -289,22 +332,22 @@ const Details = /* @__PURE__ */ __name(({ entry, index, count, strings, onChange
           false,
           {
             fileName: "public/admin/tool/mureport/js/esm/src/configure/columns.tsx",
-            lineNumber: 175,
+            lineNumber: 187,
             columnNumber: 29
           }
         ),
         /* @__PURE__ */ jsxDEV("label", { className: "form-check-label", htmlFor: `${id}${flag}`, children: flagTitle(flag, strings) }, void 0, false, {
           fileName: "public/admin/tool/mureport/js/esm/src/configure/columns.tsx",
-          lineNumber: 177,
+          lineNumber: 189,
           columnNumber: 29
         })
       ] }, flag, true, {
         fileName: "public/admin/tool/mureport/js/esm/src/configure/columns.tsx",
-        lineNumber: 174,
+        lineNumber: 186,
         columnNumber: 25
       })) }, void 0, false, {
         fileName: "public/admin/tool/mureport/js/esm/src/configure/columns.tsx",
-        lineNumber: 172,
+        lineNumber: 184,
         columnNumber: 17
       })
     ] }, void 0, true, {
@@ -422,7 +465,7 @@ const Columns = /* @__PURE__ */ __name(({ entries, addable, strings, onChange })
                     false,
                     {
                       fileName: "public/admin/tool/mureport/js/esm/src/configure/columns.tsx",
-                      lineNumber: 283,
+                      lineNumber: 295,
                       columnNumber: 47
                     }
                   ),
@@ -437,7 +480,7 @@ const Columns = /* @__PURE__ */ __name(({ entries, addable, strings, onChange })
                     false,
                     {
                       fileName: "public/admin/tool/mureport/js/esm/src/configure/columns.tsx",
-                      lineNumber: 285,
+                      lineNumber: 297,
                       columnNumber: 42
                     }
                   ),
@@ -448,7 +491,7 @@ const Columns = /* @__PURE__ */ __name(({ entries, addable, strings, onChange })
               true,
               {
                 fileName: "public/admin/tool/mureport/js/esm/src/configure/columns.tsx",
-                lineNumber: 250,
+                lineNumber: 262,
                 columnNumber: 25
               }
             );
@@ -471,7 +514,7 @@ const Columns = /* @__PURE__ */ __name(({ entries, addable, strings, onChange })
             false,
             {
               fileName: "public/admin/tool/mureport/js/esm/src/configure/columns.tsx",
-              lineNumber: 292,
+              lineNumber: 304,
               columnNumber: 21
             }
           )
@@ -481,7 +524,7 @@ const Columns = /* @__PURE__ */ __name(({ entries, addable, strings, onChange })
       true,
       {
         fileName: "public/admin/tool/mureport/js/esm/src/configure/columns.tsx",
-        lineNumber: 237,
+        lineNumber: 249,
         columnNumber: 13
       }
     ),
@@ -505,7 +548,7 @@ const Columns = /* @__PURE__ */ __name(({ entries, addable, strings, onChange })
           false,
           {
             fileName: "public/admin/tool/mureport/js/esm/src/configure/columns.tsx",
-            lineNumber: 301,
+            lineNumber: 313,
             columnNumber: 21
           }
         ) : /* @__PURE__ */ jsxDEV(AddPicker, { addable, strings, onAdd: (selector) => {
@@ -513,7 +556,7 @@ const Columns = /* @__PURE__ */ __name(({ entries, addable, strings, onChange })
           onChange("configure/add", { type: "column", selector }).catch(() => void 0);
         } }, void 0, false, {
           fileName: "public/admin/tool/mureport/js/esm/src/configure/columns.tsx",
-          lineNumber: 304,
+          lineNumber: 316,
           columnNumber: 21
         })
       },
@@ -521,13 +564,13 @@ const Columns = /* @__PURE__ */ __name(({ entries, addable, strings, onChange })
       false,
       {
         fileName: "public/admin/tool/mureport/js/esm/src/configure/columns.tsx",
-        lineNumber: 298,
+        lineNumber: 310,
         columnNumber: 13
       }
     )
   ] }, void 0, true, {
     fileName: "public/admin/tool/mureport/js/esm/src/configure/columns.tsx",
-    lineNumber: 236,
+    lineNumber: 248,
     columnNumber: 9
   });
 }, "Columns");

@@ -71,6 +71,7 @@ export interface EditorStrings extends FilterStrings {
     report_setting_multisearch: string;
     report_setting_multisearchlabel: string;
     report_settingdefault: string;
+    report_formatter: string;
     report_settings: string;
     report_showtitle: string;
 }

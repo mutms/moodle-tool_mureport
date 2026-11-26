@@ -69,6 +69,8 @@ final class column {
     private ?array $resolvedoptions = null;
     /** @var formatter[] formatters, id => formatter */
     private array $formatters = [];
+    /** @var array titles of formatters offered to administrators, id => lang_string|string */
+    private array $formattertitles = [];
     /** @var string|null default formatter id */
     private ?string $defaultformatter = null;
     /** @var Closure|null site availability check */
@@ -617,9 +619,15 @@ final class column {
      * @param string $id stable id, stored in overlays and preferences
      * @param formatter|Closure $formatter formatter or display function(cell $cell): string returning HTML
      * @param Closure|null $export function(cell $cell): export_value, null means column type value
+     * @param lang_string|string|null $title formatters with title are offered in the configuration editor
      * @return self
      */
-    public function add_formatter(string $id, formatter|Closure $formatter, ?Closure $export = null): self {
+    public function add_formatter(
+        string $id,
+        formatter|Closure $formatter,
+        ?Closure $export = null,
+        lang_string|string|null $title = null
+    ): self {
         base::validate_name($id);
         if ($formatter instanceof Closure) {
             $formatter = new formatter\callback($formatter, $export);
@@ -627,7 +635,44 @@ final class column {
             throw new coding_exception('Export closure is allowed only with display closure');
         }
         $this->formatters[$id] = $formatter;
+        if ($title === null) {
+            unset($this->formattertitles[$id]);
+        } else {
+            $this->formattertitles[$id] = $title;
+        }
         return $this;
+    }
+
+    /**
+     * Returns formatters administrators may choose from, only when there is a choice.
+     *
+     * @return string[] id => plain text title, empty when fewer than two formatters have titles
+     */
+    public function get_formatter_choices(): array {
+        $titles = $this->formattertitles;
+        if ($this->type === self::TYPE_TIMESTAMP) {
+            $titles += [
+                'datetime' => new lang_string('formatter_datetime', 'tool_mureport'),
+                'date' => new lang_string('formatter_date', 'tool_mureport'),
+            ];
+        }
+        $formatters = $this->get_formatters();
+        $result = [];
+        foreach ($formatters as $id => $unused) {
+            if (isset($titles[$id])) {
+                $result[$id] = (string)$titles[$id];
+            }
+        }
+        return count($result) > 1 ? $result : [];
+    }
+
+    /**
+     * Returns id of default formatter.
+     *
+     * @return string
+     */
+    public function get_default_formatter_id(): string {
+        return $this->defaultformatter ?? (string)array_key_first($this->get_formatters());
     }
 
     /**

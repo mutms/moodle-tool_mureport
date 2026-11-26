@@ -168,6 +168,18 @@ const Details = ({entry, index, count, strings, onChange}: {
                             onSave={(title) => update({title})} />
                         <div className="form-text">{strings.customtitlehint}</div>
                     </>)}
+                    {entry.formatters.length > 0 && (<>
+                        <label className="form-label mb-1 mt-3" htmlFor={`${id}formatter`}>{strings.report_formatter}</label>
+                        <select className="form-select form-select-sm" id={`${id}formatter`} value={entry.formatter ?? ''}
+                            onChange={(event) => update({formatter: event.target.value === '' ? null : event.target.value})}>
+                            <option value="">{strings.report_settingdefault.replace('{$a}', plainText(
+                                entry.formatters.find((formatter) => formatter.id === entry.defaultformatter)?.title ?? ''
+                            ))}</option>
+                            {entry.formatters.map((formatter) => (
+                                <option key={formatter.id} value={formatter.id}>{plainText(formatter.title)}</option>
+                            ))}
+                        </select>
+                    </>)}
                 </div>
                 <div className="col-md-4">
                     {Object.entries(entry.flags).map(([flag, value]) => (

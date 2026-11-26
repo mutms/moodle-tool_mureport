@@ -51,7 +51,7 @@ final class report_configure implements renderable, templatable {
         $strings = report_full::get_strings();
         $names = [
             'addcolumn', 'checkcell', 'checkcolumn', 'checkfilter', 'columns', 'customtitle', 'customtitle_help',
-            'defaultsused', 'entity', 'filters', 'multisearch', 'offered', 'onlyoffered', 'preset', 'presetvalue',
+            'defaultsused', 'entity', 'filters', 'formatter', 'multisearch', 'offered', 'onlyoffered', 'preset', 'presetvalue',
             'resetcolumn', 'resetfilter', 'resetsetting', 'selector', 'setting_export', 'setting_multisearch',
             'setting_multisearchlabel', 'settingdefault', 'settings', 'showtitle',
         ];
