@@ -34,6 +34,7 @@ $string['bulkunsuspendusers'] = 'Activate user accounts';
 $string['cellhidden'] = 'Hidden';
 $string['entity_report'] = 'Report';
 $string['entity_user'] = 'User';
+$string['entityid'] = '{$a} ID';
 $string['error_exportfile'] = 'Export file could not be created';
 $string['error_exportnotallowed'] = 'Export is not allowed in this report';
 $string['error_exportrows'] = 'Too many rows to export, one sheet may contain at most {$a} rows';

@@ -38,6 +38,7 @@ $string['bulkunsuspendusers'] = 'Attiva account utente';
 $string['cellhidden'] = 'Nascosto';
 $string['entity_report'] = 'Report';
 $string['entity_user'] = 'Utente';
+$string['entityid'] = 'ID {$a}';
 $string['error_exportfile'] = 'Non è stato possibile creare il file di esportazione';
 $string['error_exportnotallowed'] = 'L\'esportazione non è consentita in questo report';
 $string['error_exportrows'] = 'Troppe righe da esportare, un foglio può contenere al massimo {$a} righe';

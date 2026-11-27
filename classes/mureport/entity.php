@@ -213,6 +213,27 @@ abstract class entity {
     }
 
     /**
+     * Create integer column "id" of the entity record id, titled for example "Tenant ID".
+     *
+     * @return column
+     */
+    final protected function create_id_column(): column {
+        return $this->create_column('id', new lang_string('entityid', 'tool_mureport', $this->get_title()), column::TYPE_INTEGER)
+            ->add_field('id', "{$this->alias}.id")
+            ->set_sortable(true);
+    }
+
+    /**
+     * Create number filter "id" of the entity record id supporting multi-search, titled for example "Tenant ID".
+     *
+     * @return filter
+     */
+    final protected function create_id_filter(): filter {
+        $title = new lang_string('entityid', 'tool_mureport', $this->get_title());
+        return (new filter\number($this->alias, 'id', $title, "{$this->alias}.id"))->set_multisearch();
+    }
+
+    /**
      * Create actions column, a menu of row actions.
      *
      * @param string $name

@@ -38,6 +38,7 @@ $string['bulkunsuspendusers'] = 'Nutzerkonten aktivieren';
 $string['cellhidden'] = 'Verborgen';
 $string['entity_report'] = 'Bericht';
 $string['entity_user'] = 'Nutzer/in';
+$string['entityid'] = '{$a}-ID';
 $string['error_exportfile'] = 'Die Exportdatei konnte nicht erstellt werden';
 $string['error_exportnotallowed'] = 'Der Export ist in diesem Bericht nicht erlaubt';
 $string['error_exportrows'] = 'Zu viele Zeilen für den Export, ein Tabellenblatt darf höchstens {$a} Zeilen enthalten';

@@ -285,6 +285,32 @@ Feature: Test users report
     And I click on "Excel spreadsheet (.xlsx)" "button" in the ".tool_mureport-menu" "css_element"
     Then I should not see "Export failed"
 
+  Scenario: Use report menus with keyboard only
+    Given I log in as "admin"
+    When I visit "/admin/tool/mureport/tests/behat/fixtures/report.php?component=tool_mureport&report=test_fixture_users"
+    And I set the field "Search users" to "novak"
+    Then I should see "1 rows"
+    When I click on "Export ▾" "button"
+    Then the focused element is "Excel spreadsheet (.xlsx)" "button" in the ".tool_mureport-menu" "css_element"
+    When I press the down key
+    Then the focused element is "OpenDocument spreadsheet (.ods)" "button" in the ".tool_mureport-menu" "css_element"
+    When I press the up key
+    And I press the up key
+    Then the focused element is not "Excel spreadsheet (.xlsx)" "button" in the ".tool_mureport-menu" "css_element"
+    When I press the home key
+    Then the focused element is "Excel spreadsheet (.xlsx)" "button" in the ".tool_mureport-menu" "css_element"
+    When I press the escape key
+    Then ".tool_mureport-menu" "css_element" should not exist
+    And the focused element is "Export ▾" "button"
+    When I press the enter key
+    And I press the down key
+    And I press the enter key
+    Then ".tool_mureport-menu" "css_element" should not exist
+    And I should not see "Export failed"
+    When I click on "Report tools" "button" in the ".tool_mureport-pager" "css_element"
+    And I press the tab key
+    Then ".tool_mureport-menu" "css_element" should not exist
+
   Scenario: Add filter from the end of a long menu on a short screen
     Given I log in as "admin"
     And I change viewport size to "1280x600"

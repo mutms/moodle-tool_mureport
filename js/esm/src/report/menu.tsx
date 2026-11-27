@@ -18,6 +18,9 @@
  *
  * Closed by Escape, a click outside, scrolling of the page or resizing, the same as native menus.
  *
+ * Keyboard: the first item gets focus unless something inside was focused already, arrows, Home and End move
+ * between items, Tab leaving the menu closes it and continues from the button.
+ *
  * @module     tool_mureport/report/menu
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -28,6 +31,13 @@ import {PANEL_CLASS} from '@moodle/lms/tool_mulib/picker/panel';
 
 /** Minimal distance from the viewport edge. */
 const MARGIN = 4;
+
+/** Items of menus. */
+const ITEM = '.dropdown-item:not(:disabled):not(.disabled)';
+
+/** Elements reachable by Tab. */
+const TABBABLE = 'a[href], button:not(:disabled), input:not(:disabled):not([type="hidden"]), select:not(:disabled), '
+    + 'textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
 
 /** Menu props. */
 export interface MenuProps {
@@ -74,6 +84,63 @@ const Menu = ({anchor, alignEnd = false, className = 'dropdown-menu show', onClo
             setPosition({top: MARGIN, left, maxHeight: above});
         }
     }, [anchor, alignEnd]);
+
+    useEffect(() => {
+        const menu = ref.current;
+        if (!menu || menu.contains(document.activeElement)) {
+            return;
+        }
+        menu.querySelector<HTMLElement>(ITEM)?.focus({preventScroll: true});
+    }, []);
+
+    useEffect(() => {
+        const menu = ref.current;
+        if (!menu) {
+            return undefined;
+        }
+        const keydown = (event: KeyboardEvent): void => {
+            const target = event.target as HTMLElement;
+            if (!menu.contains(target) || event.altKey || event.ctrlKey || event.metaKey) {
+                return;
+            }
+            const items = Array.from(menu.querySelectorAll<HTMLElement>(ITEM));
+            const index = items.indexOf(target);
+            const search = target instanceof HTMLInputElement && target.type === 'search';
+            if (event.key === 'Tab') {
+                const tabbable = Array.from(menu.querySelectorAll<HTMLElement>(TABBABLE));
+                const edge = event.shiftKey ? tabbable[0] : tabbable[tabbable.length - 1];
+                const leaving = index !== -1 || edge === target;
+                if (leaving) {
+                    if (event.shiftKey) {
+                        event.preventDefault();
+                    }
+                    anchor.current?.focus();
+                    onClose();
+                }
+                return;
+            }
+            if (index === -1 && !(search && event.key === 'ArrowDown')) {
+                return;
+            }
+            let next: number;
+            if (event.key === 'ArrowDown') {
+                next = index === -1 ? 0 : (index + 1) % items.length;
+            } else if (event.key === 'ArrowUp') {
+                next = (index - 1 + items.length) % items.length;
+            } else if (event.key === 'Home') {
+                next = 0;
+            } else if (event.key === 'End') {
+                next = items.length - 1;
+            } else {
+                return;
+            }
+            event.preventDefault();
+            event.stopPropagation();
+            items[next]?.focus();
+        };
+        window.addEventListener('keydown', keydown, true);
+        return () => window.removeEventListener('keydown', keydown, true);
+    }, [anchor, onClose]);
 
     useEffect(() => {
         const inPicker = (target: EventTarget | null): boolean => target instanceof Element && !!target.closest(`.${PANEL_CLASS}`);

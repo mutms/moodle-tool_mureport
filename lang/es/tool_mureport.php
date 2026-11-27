@@ -38,6 +38,7 @@ $string['bulkunsuspendusers'] = 'Activar cuentas de usuario';
 $string['cellhidden'] = 'Oculto';
 $string['entity_report'] = 'Informe';
 $string['entity_user'] = 'Usuario';
+$string['entityid'] = 'ID de {$a}';
 $string['error_exportfile'] = 'No se ha podido crear el archivo de exportación';
 $string['error_exportnotallowed'] = 'La exportación no está permitida en este informe';
 $string['error_exportrows'] = 'Demasiadas filas para exportar, una hoja puede contener como máximo {$a} filas';

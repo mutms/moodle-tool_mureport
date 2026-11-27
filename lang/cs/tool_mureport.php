@@ -38,6 +38,7 @@ $string['bulkunsuspendusers'] = 'Aktivovat uživatelské účty';
 $string['cellhidden'] = 'Skryto';
 $string['entity_report'] = 'Přehled';
 $string['entity_user'] = 'Uživatel';
+$string['entityid'] = '{$a} – ID';
 $string['error_exportfile'] = 'Soubor exportu nelze vytvořit';
 $string['error_exportnotallowed'] = 'Export není v tomto přehledu povolen';
 $string['error_exportrows'] = 'Příliš mnoho řádků k exportu, maximální počet řádků na jednom listu je {$a}';
