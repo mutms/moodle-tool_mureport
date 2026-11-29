@@ -28,14 +28,14 @@ const Header = /* @__PURE__ */ __name(({ column, sorting, strings, onSort }) => 
     false,
     {
       fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-      lineNumber: 79,
+      lineNumber: 81,
       columnNumber: 19
     }
   );
   if (column.sorts.length === 0) {
     return /* @__PURE__ */ jsxDEV("th", { scope: "col", children: title }, void 0, false, {
       fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-      lineNumber: 82,
+      lineNumber: 84,
       columnNumber: 16
     });
   }
@@ -62,24 +62,24 @@ const Header = /* @__PURE__ */ __name(({ column, sorting, strings, onSort }) => 
             arrow,
             sorting.length > 1 && /* @__PURE__ */ jsxDEV("sup", { children: index + 1 }, void 0, false, {
               fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-              lineNumber: 102,
+              lineNumber: 104,
               columnNumber: 85
             })
           ] }, void 0, true, {
             fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-            lineNumber: 102,
+            lineNumber: 104,
             columnNumber: 25
           }),
           sortTitle !== null && /* @__PURE__ */ jsxDEV("span", { className: "visually-hidden", children: [
             ", ",
             /* @__PURE__ */ jsxDEV("span", { dangerouslySetInnerHTML: { __html: sortTitle } }, void 0, false, {
               fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-              lineNumber: 105,
+              lineNumber: 107,
               columnNumber: 61
             })
           ] }, void 0, true, {
             fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-            lineNumber: 105,
+            lineNumber: 107,
             columnNumber: 25
           })
         ]
@@ -88,7 +88,7 @@ const Header = /* @__PURE__ */ __name(({ column, sorting, strings, onSort }) => 
       true,
       {
         fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-        lineNumber: 98,
+        lineNumber: 100,
         columnNumber: 17
       }
     ),
@@ -109,7 +109,7 @@ const Header = /* @__PURE__ */ __name(({ column, sorting, strings, onSort }) => 
       false,
       {
         fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-        lineNumber: 109,
+        lineNumber: 111,
         columnNumber: 21
       }
     ),
@@ -125,7 +125,7 @@ const Header = /* @__PURE__ */ __name(({ column, sorting, strings, onSort }) => 
         children: [
           /* @__PURE__ */ jsxDEV("span", { dangerouslySetInnerHTML: { __html: sort.title } }, void 0, false, {
             fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-            lineNumber: 121,
+            lineNumber: 123,
             columnNumber: 33
           }),
           " ",
@@ -138,21 +138,21 @@ const Header = /* @__PURE__ */ __name(({ column, sorting, strings, onSort }) => 
       true,
       {
         fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-        lineNumber: 116,
+        lineNumber: 118,
         columnNumber: 29
       }
     ))) }, void 0, false, {
       fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-      lineNumber: 114,
+      lineNumber: 116,
       columnNumber: 21
     })
   ] }, void 0, true, {
     fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-    lineNumber: 97,
+    lineNumber: 99,
     columnNumber: 13
   }) }, void 0, false, {
     fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-    lineNumber: 96,
+    lineNumber: 98,
     columnNumber: 9
   });
 }, "Header");
@@ -181,7 +181,7 @@ const Actions = /* @__PURE__ */ __name(({ row, actions, strings, onAction }) => 
         onClick: () => setOpen(!open),
         children: /* @__PURE__ */ jsxDEV("i", { className: "icon fa fa-ellipsis-v fa-fw m-0", "aria-hidden": "true" }, void 0, false, {
           fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-          lineNumber: 162,
+          lineNumber: 164,
           columnNumber: 17
         })
       },
@@ -189,14 +189,14 @@ const Actions = /* @__PURE__ */ __name(({ row, actions, strings, onAction }) => 
       false,
       {
         fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-        lineNumber: 160,
+        lineNumber: 162,
         columnNumber: 13
       }
     ),
     open && /* @__PURE__ */ jsxDEV(Menu, { anchor: button, alignEnd: true, onClose: close, children: items.map((action, i) => /* @__PURE__ */ jsxDEV(Fragment2, { children: [
       action.destructive && i > 0 && !items[i - 1].destructive && /* @__PURE__ */ jsxDEV("div", { className: "dropdown-divider" }, void 0, false, {
         fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-        lineNumber: 169,
+        lineNumber: 171,
         columnNumber: 33
       }),
       /* @__PURE__ */ jsxDEV(
@@ -224,13 +224,13 @@ const Actions = /* @__PURE__ */ __name(({ row, actions, strings, onAction }) => 
               false,
               {
                 fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-                lineNumber: 181,
+                lineNumber: 183,
                 columnNumber: 33
               }
             ),
             /* @__PURE__ */ jsxDEV("span", { dangerouslySetInnerHTML: { __html: action.title } }, void 0, false, {
               fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-              lineNumber: 183,
+              lineNumber: 185,
               columnNumber: 33
             })
           ]
@@ -239,26 +239,26 @@ const Actions = /* @__PURE__ */ __name(({ row, actions, strings, onAction }) => 
         true,
         {
           fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-          lineNumber: 171,
+          lineNumber: 173,
           columnNumber: 29
         }
       )
     ] }, action.name, true, {
       fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-      lineNumber: 167,
+      lineNumber: 169,
       columnNumber: 25
     })) }, void 0, false, {
       fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-      lineNumber: 165,
+      lineNumber: 167,
       columnNumber: 17
     })
   ] }, void 0, true, {
     fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-    lineNumber: 159,
+    lineNumber: 161,
     columnNumber: 9
   });
 }, "Actions");
-const Table = /* @__PURE__ */ __name(({ columns, rows, sorting, strings, onSort, onAction, bulk = null }) => {
+const Table = /* @__PURE__ */ __name(({ columns, rows, rowtemplate = false, sorting, strings, onSort, onAction, bulk = null }) => {
   const selectable = /* @__PURE__ */ __name((row) => row.bulk?.selectable && row.bulk.id !== null ? row.bulk.id : null, "selectable");
   const pageids = rows.map(selectable).filter((id) => id !== null);
   const allselected = pageids.length > 0 && pageids.every((id) => bulk?.selected.includes(id));
@@ -279,46 +279,74 @@ const Table = /* @__PURE__ */ __name(({ columns, rows, sorting, strings, onSort,
           false,
           {
             fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-            lineNumber: 212,
+            lineNumber: 214,
             columnNumber: 37
           }
         ),
         /* @__PURE__ */ jsxDEV("span", { className: "visually-hidden", children: strings.bulkselectpage }, void 0, false, {
           fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-          lineNumber: 214,
+          lineNumber: 216,
           columnNumber: 37
         })
       ] }, void 0, true, {
         fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-        lineNumber: 211,
+        lineNumber: 213,
         columnNumber: 33
       }) }, void 0, false, {
         fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-        lineNumber: 210,
+        lineNumber: 212,
         columnNumber: 29
       }),
       columns.map((column) => /* @__PURE__ */ jsxDEV(Header, { column, sorting, strings, onSort }, column.id, false, {
         fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-        lineNumber: 219,
+        lineNumber: 221,
         columnNumber: 29
       }))
     ] }, void 0, true, {
       fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-      lineNumber: 208,
+      lineNumber: 210,
       columnNumber: 21
     }) }, void 0, false, {
       fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-      lineNumber: 207,
+      lineNumber: 209,
       columnNumber: 17
     }),
-    /* @__PURE__ */ jsxDEV("tbody", { children: [
+    rowtemplate && rows.length === 0 && /* @__PURE__ */ jsxDEV("tbody", { children: /* @__PURE__ */ jsxDEV("tr", { children: /* @__PURE__ */ jsxDEV("td", { colSpan: columns.length, className: "text-muted text-center py-4", children: strings.noresults }, void 0, false, {
+      fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
+      lineNumber: 227,
+      columnNumber: 29
+    }) }, void 0, false, {
+      fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
+      lineNumber: 227,
+      columnNumber: 25
+    }) }, void 0, false, {
+      fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
+      lineNumber: 226,
+      columnNumber: 21
+    }),
+    rowtemplate && rows.map((row) => /* @__PURE__ */ jsxDEV(
+      "tbody",
+      {
+        "data-key": row.key,
+        className: row.muted ? "tool_mureport-row-muted" : void 0,
+        dangerouslySetInnerHTML: { __html: row.html ?? "" }
+      },
+      row.key,
+      false,
+      {
+        fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
+        lineNumber: 231,
+        columnNumber: 21
+      }
+    )),
+    !rowtemplate && /* @__PURE__ */ jsxDEV("tbody", { children: [
       rows.length === 0 && /* @__PURE__ */ jsxDEV("tr", { children: /* @__PURE__ */ jsxDEV("td", { colSpan: columns.length + extra, className: "text-muted text-center py-4", children: strings.noresults }, void 0, false, {
         fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-        lineNumber: 225,
+        lineNumber: 236,
         columnNumber: 29
       }) }, void 0, false, {
         fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-        lineNumber: 225,
+        lineNumber: 236,
         columnNumber: 25
       }),
       rows.map((row) => /* @__PURE__ */ jsxDEV("tr", { "data-key": row.key, className: row.muted ? "tool_mureport-row-muted" : void 0, children: [
@@ -336,22 +364,22 @@ const Table = /* @__PURE__ */ __name(({ columns, rows, sorting, strings, onSort,
             false,
             {
               fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-              lineNumber: 234,
+              lineNumber: 245,
               columnNumber: 45
             }
           ),
           /* @__PURE__ */ jsxDEV("span", { className: "visually-hidden", children: strings.bulkselectrow }, void 0, false, {
             fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-            lineNumber: 239,
+            lineNumber: 250,
             columnNumber: 45
           })
         ] }, void 0, true, {
           fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-          lineNumber: 233,
+          lineNumber: 244,
           columnNumber: 41
         }) }, void 0, false, {
           fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-          lineNumber: 231,
+          lineNumber: 242,
           columnNumber: 33
         }),
         columns.map((column) => column.type === "actions" ? /* @__PURE__ */ jsxDEV("td", { className: "tool_mureport-actions", children: /* @__PURE__ */ jsxDEV(
@@ -366,35 +394,35 @@ const Table = /* @__PURE__ */ __name(({ columns, rows, sorting, strings, onSort,
           false,
           {
             fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-            lineNumber: 247,
+            lineNumber: 258,
             columnNumber: 41
           }
         ) }, column.id, false, {
           fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-          lineNumber: 246,
+          lineNumber: 257,
           columnNumber: 37
         }) : /* @__PURE__ */ jsxDEV("td", { dangerouslySetInnerHTML: { __html: row.cells[column.id] ?? "" } }, column.id, false, {
           fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-          lineNumber: 251,
+          lineNumber: 262,
           columnNumber: 35
         }))
       ] }, row.key, true, {
         fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-        lineNumber: 229,
+        lineNumber: 240,
         columnNumber: 25
       }))
     ] }, void 0, true, {
       fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-      lineNumber: 223,
-      columnNumber: 17
+      lineNumber: 234,
+      columnNumber: 34
     })
   ] }, void 0, true, {
     fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-    lineNumber: 206,
+    lineNumber: 208,
     columnNumber: 13
   }) }, void 0, false, {
     fileName: "public/admin/tool/mureport/js/esm/src/report/table.tsx",
-    lineNumber: 205,
+    lineNumber: 207,
     columnNumber: 9
   });
 }, "Table");

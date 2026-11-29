@@ -478,6 +478,7 @@ const View = /* @__PURE__ */ __name((props) => {
         {
           columns: structure.columns,
           rows: answer.rows,
+          rowtemplate: structure.rowtemplate,
           sorting,
           strings,
           onSort: (column, sort, additive, direction) => setState((previous) => ({
@@ -530,7 +531,7 @@ const View = /* @__PURE__ */ __name((props) => {
         false,
         {
           fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-          lineNumber: 550,
+          lineNumber: 551,
           columnNumber: 21
         }
       )
@@ -541,7 +542,7 @@ const View = /* @__PURE__ */ __name((props) => {
     }),
     sqlOpen && /* @__PURE__ */ jsxDEV(DebugSql, { load: loadSql, dberror, strings, onClose: () => setSqlOpen(false) }, void 0, false, {
       fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-      lineNumber: 557,
+      lineNumber: 558,
       columnNumber: 25
     }),
     panel && saved && /* @__PURE__ */ jsxDEV(
@@ -571,7 +572,7 @@ const View = /* @__PURE__ */ __name((props) => {
             false,
             {
               fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-              lineNumber: 565,
+              lineNumber: 566,
               columnNumber: 29
             }
           )
@@ -606,7 +607,7 @@ const View = /* @__PURE__ */ __name((props) => {
             false,
             {
               fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-              lineNumber: 575,
+              lineNumber: 576,
               columnNumber: 29
             }
           )
@@ -626,7 +627,7 @@ const View = /* @__PURE__ */ __name((props) => {
             false,
             {
               fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-              lineNumber: 593,
+              lineNumber: 594,
               columnNumber: 29
             }
           )
@@ -636,7 +637,7 @@ const View = /* @__PURE__ */ __name((props) => {
       false,
       {
         fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-        lineNumber: 559,
+        lineNumber: 560,
         columnNumber: 17
       }
     )

@@ -55,7 +55,8 @@ final class result {
     /**
      * Render rows for UI, $PAGE context must be set.
      *
-     * @return array list of ['key' => string, 'cells' => [column id => HTML], 'actions' => [column id => [...]]]
+     * @return array list of ['key' => string, 'cells' => [column id => HTML], 'actions' => [column id => [...]],
+     *      'html' => rows of the row template or null, ...]
      */
     public function export_rows(): array {
         global $OUTPUT;
@@ -99,6 +100,7 @@ final class result {
                 'actions' => $rowactions,
                 'bulk' => $row->export_bulk(),
                 'muted' => $row->is_muted(),
+                'html' => $this->report->render_row_template($row, $cells),
             ];
         }
         return $result;

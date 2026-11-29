@@ -42,6 +42,8 @@ export interface TableStrings {
 export interface TableProps {
     columns: ColumnInfo[];
     rows: Row[];
+    /** Rows rendered by the report template, one tbody per row, no actions or selection. */
+    rowtemplate?: boolean;
     sorting: Sort[];
     strings: TableStrings;
     onSort: (column: ColumnInfo, sort: string | null, additive: boolean, direction?: 'asc' | 'desc') => void;
@@ -196,7 +198,7 @@ const Actions = ({row, actions, strings, onAction}: {
  * @param props
  * @returns element
  */
-const Table = ({columns, rows, sorting, strings, onSort, onAction, bulk = null}: TableProps): ReactNode => {
+const Table = ({columns, rows, rowtemplate = false, sorting, strings, onSort, onAction, bulk = null}: TableProps): ReactNode => {
     const selectable = (row: Row): string | null => (row.bulk?.selectable && row.bulk.id !== null ? row.bulk.id : null);
     const pageids = rows.map(selectable).filter((id): id is string => id !== null);
     const allselected = pageids.length > 0 && pageids.every((id) => bulk?.selected.includes(id));
@@ -220,7 +222,16 @@ const Table = ({columns, rows, sorting, strings, onSort, onAction, bulk = null}:
                         ))}
                     </tr>
                 </thead>
-                <tbody>
+                {rowtemplate && rows.length === 0 && (
+                    <tbody>
+                        <tr><td colSpan={columns.length} className="text-muted text-center py-4">{strings.noresults}</td></tr>
+                    </tbody>
+                )}
+                {rowtemplate && rows.map((row) => (
+                    <tbody key={row.key} data-key={row.key} className={row.muted ? 'tool_mureport-row-muted' : undefined}
+                        dangerouslySetInnerHTML={{__html: row.html ?? ''}} />
+                ))}
+                {!rowtemplate && <tbody>
                     {rows.length === 0 && (
                         <tr><td colSpan={columns.length + extra} className="text-muted text-center py-4">
                             {strings.noresults}</td></tr>
@@ -252,7 +263,7 @@ const Table = ({columns, rows, sorting, strings, onSort, onAction, bulk = null}:
                             ))}
                         </tr>
                     ))}
-                </tbody>
+                </tbody>}
             </table>
         </div>
     );

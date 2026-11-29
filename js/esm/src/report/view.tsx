@@ -531,7 +531,8 @@ const View = (props: ViewProps): ReactNode => {
                 {exportError && <div className="alert alert-danger m-2" role="alert">{strings.exporterror}</div>}
                 {answer && (
                     <div className={loading ? 'tool_mureport-loading' : ''}>
-                        <Table columns={structure.columns} rows={answer.rows} sorting={sorting} strings={strings}
+                        <Table columns={structure.columns} rows={answer.rows} rowtemplate={structure.rowtemplate} sorting={sorting}
+                            strings={strings}
                             onSort={(column, sort, additive, direction) => setState((previous) => ({
                                 ...previous,
                                 sorting: toggleSort(

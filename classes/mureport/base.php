@@ -111,6 +111,10 @@ abstract class base {
     private ?\Closure $rowfactory = null;
     /** @var bulk_action[] bulk actions, name => bulk action */
     private array $bulkactions = [];
+    /** @var string|null mustache template rendering the table rows of one report row */
+    private ?string $rowtemplate = null;
+    /** @var \Closure|null data of the row template, function(row $row, array $cells): array */
+    private ?\Closure $rowtemplatedata = null;
 
     /**
      * Constructor, use make_instance() of the report class or make_inspector().
@@ -1274,6 +1278,39 @@ abstract class base {
     }
 
     /**
+     * Render each report row with a mustache template instead of one table cell per column.
+     *
+     * The template outputs the complete table rows (`<tr>` elements, one or more) of one report row, the table shows
+     * them in a `<tbody>` of their own below the usual column headers, so the template should keep one cell per visible
+     * column (or colspan) to stay aligned with them; sorting, filters, paging and exports work as usual, exports use
+     * the column formatters. Reports with row templates render their own row menus, they cannot have actions columns
+     * or bulk actions.
+     *
+     * @param string $template mustache template name
+     * @param \Closure $data function(row $row, array $cells): array - mustache template data of one row,
+     *      $cells are the formatted cell HTML of the visible columns indexed by column id
+     */
+    final protected function set_row_template(string $template, \Closure $data): void {
+        $this->rowtemplate = $template;
+        $this->rowtemplatedata = $data;
+    }
+
+    /**
+     * Render the table rows of a report row with the row template.
+     *
+     * @param row $row
+     * @param array $cells formatted cell HTML, column id => HTML
+     * @return string|null HTML, null without a row template
+     */
+    final public function render_row_template(row $row, array $cells): ?string {
+        global $OUTPUT;
+        if ($this->rowtemplate === null) {
+            return null;
+        }
+        return $OUTPUT->render_from_template($this->rowtemplate, ($this->rowtemplatedata)($row, $cells));
+    }
+
+    /**
      * Create row.
      *
      * @param string $key row key
@@ -1353,6 +1390,16 @@ abstract class base {
         $this->ensure_resolved();
         $multisearch = $this->get_multisearch_filters();
         $titles = $this->get_column_titles();
+        if ($this->rowtemplate !== null) {
+            foreach ($this->columns as $column) {
+                if ($column->is_actions()) {
+                    throw new coding_exception('Reports with row templates cannot have actions columns');
+                }
+            }
+            if ($this->bulkactions) {
+                throw new coding_exception('Reports with row templates cannot have bulk actions');
+            }
+        }
         $columns = [];
         foreach ($this->columns as $id => $column) {
             $sorts = [];
@@ -1393,6 +1440,7 @@ abstract class base {
         }
         return [
             'columns' => $columns,
+            'rowtemplate' => $this->rowtemplate !== null,
             'filters' => $filters,
             'multisearch' => $multisearch ? clean_string($this->get_multisearch_label()) : null,
             'presetfilters' => array_map(

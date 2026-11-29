@@ -108,6 +108,10 @@ tool_muprog\mureport\
   `core_langconfig` date formats (date or date and time by the formatter, never custom strftime strings), labelled with
   the sample 23 March 16:05 of this year in the viewer timezone (`timestamp::get_sample_time()`). Exports read rows in chunks by keys (`query::export_chunks()`), writers stream
   and are 100% ours, no Moodle dataformat or OpenSpout.
+- Row templates (`set_row_template($template, fn(row, cells): array template data)`): reports whose rows do not fit one cell per
+  column render each report row with a mustache template that outputs its `<tr>` elements, shown as a `<tbody>` of
+  their own below the normal column headers (sorting, filters, paging and exports unchanged, exports use the
+  formatters); such reports render their own row menus - no actions columns, no bulk actions.
 - Text to the browser is HTML: plain text through `clean_string()` (not `s()`); exports are plain UTF-8
   (`export_value::text()`, `text_from_html()` for HTML labels); search and filter values stay as typed.
 - Filter values: operands `value`, `values`, `from`, `to` with the same meaning in all types, optional `mode`

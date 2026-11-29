@@ -186,6 +186,11 @@
     border-bottom-width: 0;
 }
 
+/* Row templates render each report row as a tbody of its own, report rows are separated by lines too. */
+.tool_mureport-table > tbody:not(:last-child) > tr:last-child > td {
+    border-bottom-width: var(--bs-border-width);
+}
+
 .tool_mureport-table .btn.tool_mureport-sort {
     --bs-btn-color: inherit;
     --bs-btn-hover-color: inherit;

@@ -79,6 +79,8 @@ export interface DateTimeSettings {
 /** Report structure from the server. */
 export interface Structure {
     columns: ColumnInfo[];
+    /** Rows are rendered by a template of the report, each report row is a tbody with the template HTML. */
+    rowtemplate: boolean;
     filters: FilterInfo[];
     /** Label of the multi-search box, HTML, null means no multi-search. */
     multisearch: string | null;
@@ -168,6 +170,8 @@ export interface Row {
     bulk: {id: string | null; selectable: boolean} | null;
     /** Muted row, for example an archived record. */
     muted: boolean;
+    /** Table rows of the row template, null without it. */
+    html: string | null;
 }
 
 /** Answer of the rows route. */
