@@ -162,6 +162,8 @@ final class base_test extends \advanced_testcase {
         $this->setAdminUser();
         $PAGE->set_url('/');
         require_once(__DIR__ . '/../fixtures/row_template_report.php');
+        require_once(__DIR__ . '/../fixtures/row_template_actions_report.php');
+        require_once(__DIR__ . '/../fixtures/row_template_bulk_report.php');
 
         $user = $this->getDataGenerator()->create_user(['firstname' => 'Row', 'lastname' => 'Tester', 'email' => 'aaa@example.com']);
         $report = \tool_mureport\phpunit\fixtures\row_template_report::make_instance();

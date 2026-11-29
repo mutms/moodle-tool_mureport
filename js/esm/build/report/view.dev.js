@@ -7,7 +7,9 @@ import { Fragment, jsxDEV } from "react/jsx-dev-runtime";
  * Actions with dialogs open muform dialogs, their scripts answer {changed: 'rows'} to refresh the row
  * the action started from, {changed: 'page'} to reload the page of rows and the count, or {changed: 'reload'}
  * to reload the whole browser page when the action changes page content outside of the report. A refreshed row
- * that does not match the report any more reloads the page.
+ * that does not match the report any more reloads the page. Content of rows (row templates, cell HTML) that changes
+ * data in its own way dispatches the bubbling event CHANGED_EVENT with the same {changed} detail from an element
+ * inside the row.
  *
  * @module     tool_mureport/report/view
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -88,31 +90,31 @@ const RowsErrorAlert = /* @__PURE__ */ __name(({ error, dberror, strings, onSql 
   dberror && /* @__PURE__ */ jsxDEV(Fragment, { children: [
     /* @__PURE__ */ jsxDEV("pre", { className: "small my-2", children: dberror }, void 0, false, {
       fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-      lineNumber: 188,
+      lineNumber: 190,
       columnNumber: 13
     }),
     /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-sm btn-secondary", onClick: onSql, children: strings.debugsql }, void 0, false, {
       fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-      lineNumber: 189,
+      lineNumber: 191,
       columnNumber: 13
     })
   ] }, void 0, true, {
     fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-    lineNumber: 187,
+    lineNumber: 189,
     columnNumber: 22
   })
 ] }, void 0, true, {
   fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-  lineNumber: 185,
+  lineNumber: 187,
   columnNumber: 5
 }) : null, "RowsErrorAlert");
 const ConfigureSlot = /* @__PURE__ */ __name(({ configuring, reportid, strings, onChanged }) => configuring.open ? /* @__PURE__ */ jsxDEV(Suspense, { fallback: /* @__PURE__ */ jsxDEV("div", { className: "spinner-border spinner-border-sm text-secondary mb-3", role: "status", children: /* @__PURE__ */ jsxDEV("span", { className: "visually-hidden", children: strings.loading }, void 0, false, {
   fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-  lineNumber: 217,
+  lineNumber: 219,
   columnNumber: 9
 }) }, void 0, false, {
   fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-  lineNumber: 216,
+  lineNumber: 218,
   columnNumber: 25
 }), children: /* @__PURE__ */ jsxDEV(
   ConfigureEditor,
@@ -129,12 +131,12 @@ const ConfigureSlot = /* @__PURE__ */ __name(({ configuring, reportid, strings, 
   false,
   {
     fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-    lineNumber: 218,
+    lineNumber: 220,
     columnNumber: 9
   }
 ) }, void 0, false, {
   fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-  lineNumber: 216,
+  lineNumber: 218,
   columnNumber: 5
 }) : null, "ConfigureSlot");
 const useConfiguring = /* @__PURE__ */ __name((reportid, configurable) => {
@@ -165,6 +167,7 @@ const useConfiguring = /* @__PURE__ */ __name((reportid, configurable) => {
   };
 }, "useConfiguring");
 const SAVED_FILTER_PARAM = "sfid";
+const CHANGED_EVENT = "tool_mureport:changed";
 const View = /* @__PURE__ */ __name((props) => {
   const { reportid, constraints, strings, pageowner, savedfilterid } = props;
   const [structure, setStructure] = useState(props.structure);
@@ -185,6 +188,7 @@ const View = /* @__PURE__ */ __name((props) => {
   const [pagesize, setPagesize] = useState(structure.pagesize);
   const [pagesizepreference, setPagesizepreference] = useState(structure.pagesizepreference);
   const request = useRef(0);
+  const viewRef = useRef(null);
   const bulk = useBulk(structure.maxselected);
   useEffect(() => saveState(window.sessionStorage, key, state, defaults), [key, state, defaults]);
   const routeState = useCallback((current) => ({
@@ -300,6 +304,27 @@ const View = /* @__PURE__ */ __name((props) => {
       trigger.removeEventListener("muform:dialog-submitted", submitted);
     });
   }, [refreshRow]);
+  useEffect(() => {
+    const element = viewRef.current;
+    if (!element) {
+      return void 0;
+    }
+    const changed = /* @__PURE__ */ __name((event) => {
+      const result = event.detail ?? {};
+      const target = event.target instanceof Element ? event.target.closest("[data-key]") : null;
+      const key2 = target?.dataset.key;
+      const row = answer?.rows.find((item) => item.key === key2);
+      if (result.changed === "rows" && row) {
+        refreshRow(row).catch(() => void 0);
+      } else if (result.changed === "reload") {
+        window.location.reload();
+      } else {
+        setReload((value) => value + 1);
+      }
+    }, "changed");
+    element.addEventListener(CHANGED_EVENT, changed);
+    return () => element.removeEventListener(CHANGED_EVENT, changed);
+  }, [answer, refreshRow]);
   const reloadStructure = useCallback(() => {
     post("report/structure", { reportid, constraints }).then((data) => {
       setStructure(data.structure);
@@ -364,10 +389,10 @@ const View = /* @__PURE__ */ __name((props) => {
       pending.resolve();
     }
   }, "exportRows");
-  return /* @__PURE__ */ jsxDEV(PickerContext.Provider, { value: openPicker, children: /* @__PURE__ */ jsxDEV("div", { className: "tool_mureport-view", children: [
+  return /* @__PURE__ */ jsxDEV(PickerContext.Provider, { value: openPicker, children: /* @__PURE__ */ jsxDEV("div", { className: "tool_mureport-view", ref: viewRef, children: [
     /* @__PURE__ */ jsxDEV(ConfigureSlot, { configuring, reportid, strings, onChanged: reloadStructure }, void 0, false, {
       fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-      lineNumber: 496,
+      lineNumber: 524,
       columnNumber: 13
     }),
     /* @__PURE__ */ jsxDEV(
@@ -392,14 +417,14 @@ const View = /* @__PURE__ */ __name((props) => {
       false,
       {
         fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-        lineNumber: 497,
+        lineNumber: 525,
         columnNumber: 13
       }
     ),
     /* @__PURE__ */ jsxDEV("div", { className: "d-flex align-items-center gap-2 mb-2 tool_mureport-count", "data-count": answer?.count, children: [
       /* @__PURE__ */ jsxDEV("div", { className: "tool_mureport-muted small", "aria-live": "polite", children: countText }, void 0, false, {
         fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-        lineNumber: 507,
+        lineNumber: 535,
         columnNumber: 17
       }),
       bulk.action ? /* @__PURE__ */ jsxDEV(
@@ -420,21 +445,21 @@ const View = /* @__PURE__ */ __name((props) => {
         false,
         {
           fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-          lineNumber: 511,
+          lineNumber: 539,
           columnNumber: 21
         }
       ) : /* @__PURE__ */ jsxDEV(BulkMenu, { actions: structure.bulkactions, strings, onPick: bulk.start }, void 0, false, {
         fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-        lineNumber: 518,
+        lineNumber: 546,
         columnNumber: 21
       }),
       loading && /* @__PURE__ */ jsxDEV("div", { className: "spinner-border spinner-border-sm text-secondary", role: "status", children: /* @__PURE__ */ jsxDEV("span", { className: "visually-hidden", children: strings.loading }, void 0, false, {
         fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-        lineNumber: 521,
+        lineNumber: 549,
         columnNumber: 21
       }) }, void 0, false, {
         fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-        lineNumber: 520,
+        lineNumber: 548,
         columnNumber: 29
       }),
       /* @__PURE__ */ jsxDEV("div", { className: "ms-auto", children: saved && /* @__PURE__ */ jsxDEV(
@@ -449,28 +474,28 @@ const View = /* @__PURE__ */ __name((props) => {
         false,
         {
           fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-          lineNumber: 524,
+          lineNumber: 552,
           columnNumber: 25
         }
       ) }, void 0, false, {
         fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-        lineNumber: 522,
+        lineNumber: 550,
         columnNumber: 17
       })
     ] }, void 0, true, {
       fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-      lineNumber: 506,
+      lineNumber: 534,
       columnNumber: 13
     }),
     /* @__PURE__ */ jsxDEV("div", { className: "card tool_mureport-card", children: [
       /* @__PURE__ */ jsxDEV(RowsErrorAlert, { error, dberror, strings, onSql: () => setSqlOpen(true) }, void 0, false, {
         fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-        lineNumber: 530,
+        lineNumber: 558,
         columnNumber: 17
       }),
       exportError && /* @__PURE__ */ jsxDEV("div", { className: "alert alert-danger m-2", role: "alert", children: strings.exporterror }, void 0, false, {
         fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-        lineNumber: 531,
+        lineNumber: 559,
         columnNumber: 33
       }),
       answer && /* @__PURE__ */ jsxDEV("div", { className: loading ? "tool_mureport-loading" : "", children: /* @__PURE__ */ jsxDEV(
@@ -504,12 +529,12 @@ const View = /* @__PURE__ */ __name((props) => {
         false,
         {
           fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-          lineNumber: 534,
+          lineNumber: 562,
           columnNumber: 25
         }
       ) }, void 0, false, {
         fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-        lineNumber: 533,
+        lineNumber: 561,
         columnNumber: 21
       }),
       hasFooter(answer, tools) && answer && /* @__PURE__ */ jsxDEV(
@@ -531,18 +556,18 @@ const View = /* @__PURE__ */ __name((props) => {
         false,
         {
           fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-          lineNumber: 551,
+          lineNumber: 579,
           columnNumber: 21
         }
       )
     ] }, void 0, true, {
       fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-      lineNumber: 529,
+      lineNumber: 557,
       columnNumber: 13
     }),
     sqlOpen && /* @__PURE__ */ jsxDEV(DebugSql, { load: loadSql, dberror, strings, onClose: () => setSqlOpen(false) }, void 0, false, {
       fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-      lineNumber: 558,
+      lineNumber: 586,
       columnNumber: 25
     }),
     panel && saved && /* @__PURE__ */ jsxDEV(
@@ -572,7 +597,7 @@ const View = /* @__PURE__ */ __name((props) => {
             false,
             {
               fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-              lineNumber: 566,
+              lineNumber: 594,
               columnNumber: 29
             }
           )
@@ -607,7 +632,7 @@ const View = /* @__PURE__ */ __name((props) => {
             false,
             {
               fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-              lineNumber: 576,
+              lineNumber: 604,
               columnNumber: 29
             }
           )
@@ -627,7 +652,7 @@ const View = /* @__PURE__ */ __name((props) => {
             false,
             {
               fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-              lineNumber: 594,
+              lineNumber: 622,
               columnNumber: 29
             }
           )
@@ -637,22 +662,23 @@ const View = /* @__PURE__ */ __name((props) => {
       false,
       {
         fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-        lineNumber: 560,
+        lineNumber: 588,
         columnNumber: 17
       }
     )
   ] }, void 0, true, {
     fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-    lineNumber: 495,
+    lineNumber: 523,
     columnNumber: 9
   }) }, void 0, false, {
     fileName: "public/admin/tool/mureport/js/esm/src/report/view.tsx",
-    lineNumber: 494,
+    lineNumber: 522,
     columnNumber: 9
   });
 }, "View");
 var view_default = View;
 export {
+  CHANGED_EVENT,
   view_default as default
 };
 //# sourceMappingURL=view.dev.js.map

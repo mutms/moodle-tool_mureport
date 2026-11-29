@@ -111,7 +111,9 @@ tool_muprog\mureport\
 - Row templates (`set_row_template($template, fn(row, cells): array template data)`): reports whose rows do not fit one cell per
   column render each report row with a mustache template that outputs its `<tr>` elements, shown as a `<tbody>` of
   their own below the normal column headers (sorting, filters, paging and exports unchanged, exports use the
-  formatters); such reports render their own row menus - no actions columns, no bulk actions.
+  formatters); such reports render their own row menus - no actions columns, no bulk actions. Row content that changes
+  data without a muform dialog of a row action dispatches the bubbling `tool_mureport:changed` event (detail
+  `{changed: 'rows' | 'page' | 'reload'}`) from an element inside the row.
 - Text to the browser is HTML: plain text through `clean_string()` (not `s()`); exports are plain UTF-8
   (`export_value::text()`, `text_from_html()` for HTML labels); search and filter values stay as typed.
 - Filter values: operands `value`, `values`, `from`, `to` with the same meaning in all types, optional `mode`

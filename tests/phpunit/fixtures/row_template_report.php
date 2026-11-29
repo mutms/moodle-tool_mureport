@@ -14,6 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+// phpcs:disable moodle.Files.BoilerplateComment.CommentEndedTooSoon
 
 namespace tool_mureport\phpunit\fixtures;
 
@@ -71,34 +72,5 @@ class row_template_report extends system_report {
                 'closebutton' => false,
             ]
         );
-    }
-}
-
-/**
- * Row template report with an actions column, not allowed.
- *
- * @package     tool_mureport
- * @copyright   2026 Petr Skoda
- * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- */
-final class row_template_actions_report extends row_template_report {
-    #[\Override]
-    protected function get_report_columns(): array {
-        return ['learner:fullname', 'learner:email', 'learner:actions'];
-    }
-}
-
-/**
- * Row template report with bulk actions, not allowed.
- *
- * @package     tool_mureport
- * @copyright   2026 Petr Skoda
- * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- */
-final class row_template_bulk_report extends row_template_report {
-    #[\Override]
-    protected function define(): void {
-        parent::define();
-        $this->add_bulk_actions($this->get_entity('learner')->get_bulk_actions(), ['suspend']);
     }
 }

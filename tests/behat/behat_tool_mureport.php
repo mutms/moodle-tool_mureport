@@ -226,6 +226,38 @@ class behat_tool_mureport extends behat_base {
     }
 
     /**
+     * Changes data behind an open report without reloading the page, for tests of row refreshes.
+     *
+     * @Given the city of the :username user is changed to :city
+     * @param string $username
+     * @param string $city
+     */
+    public function user_city_is_changed(string $username, string $city): void {
+        global $DB;
+        $DB->set_field('user', 'city', $city, ['username' => $username]);
+    }
+
+    /**
+     * Dispatches the changed event of row content (tool_mureport:changed) from the first cell of a row,
+     * as row templates do after changing data without a row action dialog.
+     *
+     * @When the :row mureport row reports :changed changes
+     * @param string $row text in the row
+     * @param string $changed rows, page or reload
+     */
+    public function mureport_row_reports_changes(string $row, string $changed): void {
+        $this->find_row($row);
+        $rowtext = json_encode($row);
+        $detail = json_encode(['changed' => $changed]);
+        $this->execute_script(<<<JS
+            const tr = [...document.querySelectorAll('.tool_mureport-table tbody tr')]
+                .find((item) => item.textContent.includes({$rowtext}));
+            tr.querySelector('td').dispatchEvent(new CustomEvent('tool_mureport:changed', {bubbles: true, detail: {$detail}}));
+        JS);
+        $this->wait_for_pending_js();
+    }
+
+    /**
      * Checks an action is offered in the row actions menu.
      *
      * @Then the :action action should exist in the :row mureport row

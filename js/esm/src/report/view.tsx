@@ -19,7 +19,9 @@
  * Actions with dialogs open muform dialogs, their scripts answer {changed: 'rows'} to refresh the row
  * the action started from, {changed: 'page'} to reload the page of rows and the count, or {changed: 'reload'}
  * to reload the whole browser page when the action changes page content outside of the report. A refreshed row
- * that does not match the report any more reloads the page.
+ * that does not match the report any more reloads the page. Content of rows (row templates, cell HTML) that changes
+ * data in its own way dispatches the bubbling event CHANGED_EVENT with the same {changed} detail from an element
+ * inside the row.
  *
  * @module     tool_mureport/report/view
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -267,6 +269,9 @@ const SAVED_FILTER_PARAM = 'sfid';
  * @param props
  * @returns element
  */
+/** Event dispatched from row content after it changed data, detail {changed: 'rows' | 'page' | 'reload'}. */
+export const CHANGED_EVENT = 'tool_mureport:changed';
+
 const View = (props: ViewProps): ReactNode => {
     const {reportid, constraints, strings, pageowner, savedfilterid} = props;
     const [structure, setStructure] = useState<Structure>(props.structure);
@@ -287,6 +292,7 @@ const View = (props: ViewProps): ReactNode => {
     const [pagesize, setPagesize] = useState(structure.pagesize);
     const [pagesizepreference, setPagesizepreference] = useState(structure.pagesizepreference);
     const request = useRef(0);
+    const viewRef = useRef<HTMLDivElement>(null);
     const bulk = useBulk(structure.maxselected);
 
     useEffect(() => saveState(window.sessionStorage, key, state, defaults), [key, state, defaults]);
@@ -414,6 +420,28 @@ const View = (props: ViewProps): ReactNode => {
             });
     }, [refreshRow]);
 
+    useEffect(() => {
+        const element = viewRef.current;
+        if (!element) {
+            return undefined;
+        }
+        const changed = (event: Event): void => {
+            const result = ((event as CustomEvent<ActionResult>).detail ?? {}) as ActionResult;
+            const target = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-key]') : null;
+            const key = target?.dataset.key;
+            const row = answer?.rows.find((item) => item.key === key);
+            if (result.changed === 'rows' && row) {
+                refreshRow(row).catch(() => undefined);
+            } else if (result.changed === 'reload') {
+                window.location.reload();
+            } else {
+                setReload((value) => value + 1);
+            }
+        };
+        element.addEventListener(CHANGED_EVENT, changed);
+        return () => element.removeEventListener(CHANGED_EVENT, changed);
+    }, [answer, refreshRow]);
+
 
     const reloadStructure = useCallback((): void => {
         post<{structure: Structure}>('report/structure', {reportid, constraints})
@@ -492,7 +520,7 @@ const View = (props: ViewProps): ReactNode => {
 
     return (
         <PickerContext.Provider value={openPicker}>
-        <div className="tool_mureport-view">
+        <div className="tool_mureport-view" ref={viewRef}>
             <ConfigureSlot configuring={configuring} reportid={reportid} strings={strings} onChanged={reloadStructure} />
             <Filters filters={structure.filters} visible={visibleFilters(structure, state)}
                 values={state.filters} strings={strings} multisearch={structure.multisearch}
