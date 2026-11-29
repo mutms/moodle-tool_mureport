@@ -156,6 +156,45 @@ final class base_test extends \advanced_testcase {
         $this->assertTrue((new join('auser', 'tenant.id = auser.tenantid', true))->inner);
     }
 
+    public function test_row_template(): void {
+        global $PAGE;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $PAGE->set_url('/');
+        require_once(__DIR__ . '/../fixtures/row_template_report.php');
+
+        $user = $this->getDataGenerator()->create_user(['firstname' => 'Row', 'lastname' => 'Tester', 'email' => 'aaa@example.com']);
+        $report = \tool_mureport\phpunit\fixtures\row_template_report::make_instance();
+        $report->require_access();
+        $structure = $report->export_structure();
+        $this->assertTrue($structure['rowtemplate']);
+        // Columns keep their headers and sorting.
+        $this->assertSame(['learner:fullname', 'learner:email'], array_column($structure['columns'], 'id'));
+
+        $rows = array_column($report->get_query()->get_page(\tool_mureport\mureport\request::from_array([]))->export_rows(), null, 'key');
+        $row = $rows[(string)$user->id];
+        // The template gets the row and the formatted cells, the cells are still exported.
+        $this->assertStringContainsString('ROW ' . $user->id . ': ', $row['html']);
+        $this->assertStringContainsString('aaa@example.com', $row['html']);
+        $this->assertStringContainsString('aaa@example.com', $row['cells']['learner:email']);
+
+        // Reports without row templates have no row HTML.
+        require_once(__DIR__ . '/../fixtures/test_report.php');
+        $other = \tool_mureport\phpunit\fixtures\test_report::make_instance(userid: 2);
+        $this->assertFalse($other->export_structure()['rowtemplate']);
+
+        // Row templates render their own menus.
+        foreach (['row_template_actions_report', 'row_template_bulk_report'] as $class) {
+            $class = '\\tool_mureport\\phpunit\\fixtures\\' . $class;
+            try {
+                $class::make_instance()->export_structure();
+                $this->fail('Exception expected: ' . $class);
+            } catch (\core\exception\coding_exception $e) {
+                $this->assertStringContainsString('row templates', $e->getMessage());
+            }
+        }
+    }
+
     public function test_export_structure_repeated_entities(): void {
         $this->resetAfterTest();
 
