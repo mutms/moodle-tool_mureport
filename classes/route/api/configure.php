@@ -21,7 +21,7 @@ namespace tool_mureport\route\api;
 use core\param;
 use core\router\require_login;
 use core\router\route;
-use core\router\scope\unscoped_resource;
+use core\router\scope\scopeset;
 use core\router\schema\objects\array_of_things;
 use core\router\schema\objects\scalar_type;
 use core\router\schema\objects\schema_object;
@@ -37,6 +37,7 @@ use tool_mureport\mureport\system_report;
 use tool_mureport\mureport\util\configuration;
 use tool_mureport\mureport\util\overlay;
 use tool_mureport\mureport\util\registry;
+use tool_mulib\local\router\internal_scope;
 
 /**
  * Endpoints of the system report configuration editor.
@@ -134,7 +135,7 @@ class configure {
         ),
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[unscoped_resource]
+    #[scopeset(new internal_scope())]
     public function load(ServerRequestInterface $request, ResponseInterface $response): payload_response {
         return self::change($request, $response, fn() => null);
     }
@@ -164,7 +165,7 @@ class configure {
         ),
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[unscoped_resource]
+    #[scopeset(new internal_scope())]
     public function add(ServerRequestInterface $request, ResponseInterface $response): payload_response {
         return self::change($request, $response, function (system_report $inspector, array $body, int $revision): void {
             overlay::add($inspector, self::get_type($body), (string)($body['selector'] ?? ''), $revision);
@@ -196,7 +197,7 @@ class configure {
         ),
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[unscoped_resource]
+    #[scopeset(new internal_scope())]
     public function remove(ServerRequestInterface $request, ResponseInterface $response): payload_response {
         return self::change($request, $response, function (system_report $inspector, array $body, int $revision): void {
             overlay::remove($inspector, self::get_type($body), (string)($body['selector'] ?? ''), $revision);
@@ -228,7 +229,7 @@ class configure {
         ),
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[unscoped_resource]
+    #[scopeset(new internal_scope())]
     public function move(ServerRequestInterface $request, ResponseInterface $response): payload_response {
         return self::change($request, $response, function (system_report $inspector, array $body, int $revision): void {
             $selector = (string)($body['selector'] ?? '');
@@ -262,7 +263,7 @@ class configure {
         ),
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[unscoped_resource]
+    #[scopeset(new internal_scope())]
     public function entry(ServerRequestInterface $request, ResponseInterface $response): payload_response {
         return self::change($request, $response, function (system_report $inspector, array $body, int $revision): void {
             $type = self::get_type($body);
@@ -329,7 +330,7 @@ class configure {
         ),
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[unscoped_resource]
+    #[scopeset(new internal_scope())]
     public function setting(ServerRequestInterface $request, ResponseInterface $response): payload_response {
         return self::change($request, $response, function (system_report $inspector, array $body, int $revision): void {
             $name = (string)($body['name'] ?? '');
@@ -369,7 +370,7 @@ class configure {
         ),
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[unscoped_resource]
+    #[scopeset(new internal_scope())]
     public function filter(ServerRequestInterface $request, ResponseInterface $response): payload_response {
         $body = (array)$request->getParsedBody();
         $inspector = self::get_inspector($body);

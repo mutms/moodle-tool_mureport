@@ -21,7 +21,7 @@ namespace tool_mureport\route\api\picker;
 use core\param;
 use core\router\require_login;
 use core\router\route;
-use core\router\scope\unscoped_resource;
+use core\router\scope\scopeset;
 use core\router\schema\objects\array_of_strings;
 use core\router\schema\objects\scalar_type;
 use core\router\schema\objects\schema_object;
@@ -31,6 +31,7 @@ use core\router\schema\response\payload_response;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use tool_mureport\picker\filtervalue\base;
+use tool_mulib\local\router\internal_scope;
 
 /**
  * Endpoints of the report filter values picker family.
@@ -70,7 +71,7 @@ class filtervalue {
         ),
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[unscoped_resource]
+    #[scopeset(new internal_scope())]
     public function search(ServerRequestInterface $request, ResponseInterface $response): payload_response {
         $body = (array)$request->getParsedBody();
         $source = self::get_source($body);
@@ -108,7 +109,7 @@ class filtervalue {
         ),
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[unscoped_resource]
+    #[scopeset(new internal_scope())]
     public function labels(ServerRequestInterface $request, ResponseInterface $response): payload_response {
         $body = (array)$request->getParsedBody();
         $labels = self::get_source($body)->labels(self::get_values($body['values'] ?? []));
