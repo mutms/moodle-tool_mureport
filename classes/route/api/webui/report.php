@@ -16,7 +16,7 @@
 
 // phpcs:disable moodle.Files.BoilerplateComment.CommentEndedTooSoon
 
-namespace tool_mureport\route\api;
+namespace tool_mureport\route\api\webui;
 
 use core\param;
 use core\router\require_login;
@@ -38,7 +38,7 @@ use tool_mureport\mureport\util\export;
 use tool_mureport\mureport\util\preferences;
 use tool_mureport\mureport\util\registry;
 use tool_mureport\mureport\util\saved_filters;
-use tool_mulib\local\router\internal_scope;
+use tool_mulib\local\router\webui_scope;
 
 /**
  * Data endpoints of reports.
@@ -50,6 +50,7 @@ use tool_mulib\local\router\internal_scope;
  * @copyright   2026 Petr Skoda
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+#[route(path: '/webui')]
 class report {
     /**
      * Make report from the address in request body and require access.
@@ -107,7 +108,7 @@ class report {
         ),
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[scopeset(new internal_scope())]
+    #[scopeset(new webui_scope())]
     public function rows(ServerRequestInterface $request, ResponseInterface $response): payload_response {
         global $CFG, $DB;
 
@@ -172,7 +173,7 @@ class report {
         ),
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[scopeset(new internal_scope())]
+    #[scopeset(new webui_scope())]
     public function debugsql(ServerRequestInterface $request, ResponseInterface $response): payload_response {
         $body = (array)$request->getParsedBody();
         $report = self::get_report($body);
@@ -214,7 +215,7 @@ class report {
         ),
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[scopeset(new internal_scope())]
+    #[scopeset(new webui_scope())]
     public function structure(ServerRequestInterface $request, ResponseInterface $response): payload_response {
         $report = self::get_report((array)$request->getParsedBody());
         $payload = ['structure' => $report->export_structure()];
@@ -260,7 +261,7 @@ class report {
         ),
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[scopeset(new internal_scope())]
+    #[scopeset(new webui_scope())]
     public function refresh(ServerRequestInterface $request, ResponseInterface $response): payload_response {
         $body = (array)$request->getParsedBody();
         $report = self::get_report($body);
@@ -299,7 +300,7 @@ class report {
         ),
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[scopeset(new internal_scope())]
+    #[scopeset(new webui_scope())]
     public function filteroptions(ServerRequestInterface $request, ResponseInterface $response): payload_response {
         $body = (array)$request->getParsedBody();
         $report = self::get_report($body);
@@ -349,7 +350,7 @@ class report {
         ),
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[scopeset(new internal_scope())]
+    #[scopeset(new webui_scope())]
     public function savedfilters(ServerRequestInterface $request, ResponseInterface $response): payload_response {
         $report = self::get_report((array)$request->getParsedBody());
         return new payload_response(payload: self::saved_filters_payload($report), request: $request, response: $response);
@@ -381,7 +382,7 @@ class report {
         ),
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[scopeset(new internal_scope())]
+    #[scopeset(new webui_scope())]
     public function savefilters(ServerRequestInterface $request, ResponseInterface $response): payload_response {
         $body = (array)$request->getParsedBody();
         $report = self::get_report($body);
@@ -420,7 +421,7 @@ class report {
         ),
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[scopeset(new internal_scope())]
+    #[scopeset(new webui_scope())]
     public function renamefilters(ServerRequestInterface $request, ResponseInterface $response): payload_response {
         $body = (array)$request->getParsedBody();
         $report = self::get_report($body);
@@ -452,7 +453,7 @@ class report {
         ),
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[scopeset(new internal_scope())]
+    #[scopeset(new webui_scope())]
     public function deletefilters(ServerRequestInterface $request, ResponseInterface $response): payload_response {
         $body = (array)$request->getParsedBody();
         $report = self::get_report($body);
@@ -484,7 +485,7 @@ class report {
         ),
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[scopeset(new internal_scope())]
+    #[scopeset(new webui_scope())]
     public function preferences(ServerRequestInterface $request, ResponseInterface $response): payload_response {
         $body = (array)$request->getParsedBody();
         $report = self::get_report($body);
@@ -523,7 +524,7 @@ class report {
         ),
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[scopeset(new internal_scope())]
+    #[scopeset(new webui_scope())]
     public function export(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface {
         $body = (array)$request->getParsedBody();
         $report = self::get_report($body);

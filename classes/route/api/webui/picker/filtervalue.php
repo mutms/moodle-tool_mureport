@@ -16,7 +16,7 @@
 
 // phpcs:disable moodle.Files.BoilerplateComment.CommentEndedTooSoon
 
-namespace tool_mureport\route\api\picker;
+namespace tool_mureport\route\api\webui\picker;
 
 use core\param;
 use core\router\require_login;
@@ -31,7 +31,7 @@ use core\router\schema\response\payload_response;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use tool_mureport\picker\filtervalue\base;
-use tool_mulib\local\router\internal_scope;
+use tool_mulib\local\router\webui_scope;
 
 /**
  * Endpoints of the report filter values picker family.
@@ -44,6 +44,7 @@ use tool_mulib\local\router\internal_scope;
  * @copyright   2026 Petr Skoda
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+#[route(path: '/webui')]
 class filtervalue {
     /**
      * One page of values offered by a source.
@@ -71,7 +72,7 @@ class filtervalue {
         ),
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[scopeset(new internal_scope())]
+    #[scopeset(new webui_scope())]
     public function search(ServerRequestInterface $request, ResponseInterface $response): payload_response {
         $body = (array)$request->getParsedBody();
         $source = self::get_source($body);
@@ -109,7 +110,7 @@ class filtervalue {
         ),
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[scopeset(new internal_scope())]
+    #[scopeset(new webui_scope())]
     public function labels(ServerRequestInterface $request, ResponseInterface $response): payload_response {
         $body = (array)$request->getParsedBody();
         $labels = self::get_source($body)->labels(self::get_values($body['values'] ?? []));
