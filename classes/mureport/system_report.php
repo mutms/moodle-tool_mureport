@@ -196,15 +196,21 @@ abstract class system_report extends base {
         if (!static::is_available() || (registry::is_test_fixture(static::class) && !registry::is_test_site())) {
             throw new moodle_exception('error_reportnotavailable', 'tool_mureport');
         }
-        [$course, $cm] = $this->get_login_course();
         $ajax = defined('AJAX_SCRIPT') && AJAX_SCRIPT;
+        if (!$this->is_guest_allowed()) {
+            // Constraints must not be validated before login, invalid values would be revealed to anonymous users.
+            if (!isloggedin()) {
+                require_login(null, false, null, !$ajax, $ajax);
+            }
+            if (isguestuser()) {
+                throw new \core\exception\require_login_exception('Guests are not allowed');
+            }
+        }
+        [$course, $cm] = $this->get_login_course();
         if ($this->is_guest_allowed()) {
             require_course_login($course ?? get_site(), true, $cm, !$ajax, $ajax);
         } else {
             require_login($course, false, $cm, !$ajax, $ajax);
-            if (isguestuser()) {
-                throw new \core\exception\require_login_exception('Guests are not allowed');
-            }
         }
         $this->check_access();
     }
