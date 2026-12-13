@@ -35,5 +35,5 @@ $plugin->supported = [503, 503];
 $plugin->release = 'v5.3.2.00';
 
 $plugin->dependencies = [
-    'tool_mulib' => 2026120553,
+    'tool_mulib' => 2026121253,
 ];

@@ -19,8 +19,8 @@ plugins add classes into the same family namespaces in their own component.
 ```
 tool_mureport\mureport\
   base                        shared definition base of system reports and datasources
-  system_report               + system_report\{test_fixture_users,reports}
-  entity                      + entity\{user,report}
+  system_report               + system_report\{test_fixture_users,reports,mutask_queue}
+  entity                      + entity\{user,report,mutask,mutask_entry}
   filter                      + filter\{text,email,number,select,checkboxes,picker,boolean,date}
   formatter                   + formatter\{text,integer,decimal,timestamp,boolean,enumeration,callback}
   export_value, writer        + writer\{xlsx,ods,csv,html,pdf}
