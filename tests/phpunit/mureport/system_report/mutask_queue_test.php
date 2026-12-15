@@ -18,6 +18,7 @@
 
 namespace tool_mureport\phpunit\mureport\system_report;
 
+use tool_mulib\mutask_manager;
 use tool_mureport\mureport\system_report\mutask_queue;
 use tool_mureport\mureport\request;
 use tool_mulib\tests\mutask\job_fixture;
@@ -54,11 +55,11 @@ final class mutask_queue_test extends \advanced_testcase {
         $this->resetAfterTest();
         $this->setAdminUser();
 
-        $queued = job_fixture::queue(1, null, ['x' => 1]);
-        $running = job_fixture::queue(2);
-        $executed = job_fixture::queue(3, 7);
-        $failed = job_fixture::queue(4);
-        $skipped = job_fixture::queue(5);
+        $queued = \core\di::get(mutask_manager::class)->queue_job(job_fixture::class, 1, null, ['x' => 1]);
+        $running = \core\di::get(mutask_manager::class)->queue_job(job_fixture::class, 2);
+        $executed = \core\di::get(mutask_manager::class)->queue_job(job_fixture::class, 3, 7);
+        $failed = \core\di::get(mutask_manager::class)->queue_job(job_fixture::class, 4);
+        $skipped = \core\di::get(mutask_manager::class)->queue_job(job_fixture::class, 5);
         $DB->set_field('tool_mulib_mutask_queue', 'claim', 'abc', ['id' => $running]);
         $DB->update_record('tool_mulib_mutask_queue', (object)[
             'id' => $executed, 'claim' => 'def', 'timestarted' => 100, 'timedequeued' => 130, 'debugjson' => '{"done":1}',
